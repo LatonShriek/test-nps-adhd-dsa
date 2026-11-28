@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.env.local
+# Mai caricare dati dei partecipanti
+*.csv
+copia_*.json
