@@ -1,0 +1,61 @@
+import { el, schermata, avviso, bottone, campo, menu, tabella, formattaData, scaricaFile } from '../dom.js';
+import { azioni } from '../components/comuni.js';
+import { trovaCompito } from '../../tasks/registro.js';
+import { csvIndici, csvProve } from '../../data/export/csv.js';
+import { formattaValore } from '../../lib/formato.js';
+
+export function schermataRisultati(app, seduta) {
+  const compito = trovaCompito(seduta.test);
+  const esiti = compito.esiti(seduta);
+  const collega = (comando, chiave) => {
+    comando.value = seduta[chiave];
+    comando.addEventListener('change', async () => {
+      seduta[chiave] = comando.value;
+      await app.archivio.salva(seduta);
+      app.sincronizza();
+    });
+    return comando;
+  };
+  const scala = () => menu([['', '—'], ...['1', '2', '3', '4', '5'].map((v) => [v, v])]);
+  const valide = seduta.prove.filter((p) => !p.pratica && !p.annullata).length;
+  const controlli = [
+    ...seduta.segnalazioni,
+    ...esiti.avvisi,
+    ...(seduta.esito === 'conclusa' ? [] : ['somministrazione non completata']),
+  ];
+  const scarica = (tipo, genera) => () =>
+    void scaricaFile(`${seduta.test}_${seduta.codice}_${tipo}.csv`, genera([seduta]), 'text/csv');
+  schermata(
+    `Risultati · ${seduta.codice} · ${compito.codice}`,
+    avviso('Solo indici grezzi. Nessuna norma e nessuna interpretazione clinica.'),
+    el(
+      'p',
+      {},
+      `${formattaData(seduta.creata)} · ${seduta.esito} · ${valide} prove valide · risposta: ${seduta.modoRisposta}` +
+        (seduta.configModificata.length ? ` · impostazioni modificate: ${seduta.configModificata.join(', ')}` : ''),
+    ),
+    tabella(
+      ['Indice', 'Valore', 'Ruolo'],
+      esiti.indici.map((i) => [
+        i.nome,
+        `${formattaValore(i.valore)}${i.unita && typeof i.valore === 'number' ? ` ${i.unita}` : ''}`,
+        i.ruolo ?? '',
+      ]),
+    ),
+    el('h2', {}, 'Controlli'),
+    el('ul', {}, ...(controlli.length ? controlli : ['nessuna segnalazione']).map((t) => el('li', {}, t))),
+    el(
+      'div',
+      { class: 'modulo' },
+      campo('Attenzione (1–5)', collega(scala(), 'attenzione')),
+      campo('Motivazione (1–5)', collega(scala(), 'motivazione')),
+    ),
+    campo('Note (senza dati identificativi)', collega(el('textarea', { rows: '3' }), 'note')),
+    azioni(
+      bottone('Scarica indici (CSV)', scarica('indici', csvIndici), 'secondario'),
+      bottone('Scarica prove (CSV)', scarica('prove', csvProve), 'secondario'),
+      bottone('Altra prova', () => app.vai('elenco', compito.gruppo)),
+      bottone('Torna all’inizio', () => app.vai('inizio'), 'secondario'),
+    ),
+  );
+}

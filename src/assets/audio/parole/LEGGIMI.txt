@@ -1,0 +1,1 @@
+Registrazioni facoltative delle parole del modulo memoria di lavoro. Vedi docs/AUDIO.md.
