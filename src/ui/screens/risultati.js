@@ -1,5 +1,5 @@
 import { el, schermata, avviso, bottone, campo, menu, tabella, formattaData, scaricaFile } from '../dom.js';
-import { azioni } from '../components/comuni.js';
+import { azioni, indietro } from '../components/comuni.js';
 import { trovaCompito } from '../../tasks/registro.js';
 import { csvIndici, csvProve } from '../../data/export/csv.js';
 import { formattaValore } from '../../lib/formato.js';
@@ -13,6 +13,7 @@ export function schermataRisultati(app, seduta) {
       azioni(
         bottone('Scarica prove (CSV)', () => void scaricaFile(`${seduta.test}_${seduta.codice}_prove.csv`, csvProve([seduta]), 'text/csv'), 'secondario'),
         bottone('Torna all’inizio', () => app.vai('inizio')),
+        indietro(app),
       ),
     );
     return;
@@ -67,6 +68,7 @@ export function schermataRisultati(app, seduta) {
       bottone('Scarica prove (CSV)', scarica('prove', csvProve), 'secondario'),
       bottone('Altra prova', () => app.vai('elenco', compito.gruppo)),
       bottone('Torna all’inizio', () => app.vai('inizio'), 'secondario'),
+      indietro(app),
     ),
   );
 }

@@ -11,9 +11,11 @@ export function schermataCompito(app, id) {
     avviso(AVVISO_FASE),
     el('p', {}, `${c.misura}. Versione ${c.versione}.`),
     mancanti.length && avviso(`A1 è bloccato: mancano le registrazioni delle cifre ${mancanti.join(', ')} (vedi docs/AUDIO.md).`),
+    id === 'a1' && !mancanti.length &&
+      avviso('Voci PROVVISORIE create con sintesi vocale: ascoltarle in cuffia. Da sostituire prima della raccolta (vedi docs/AUDIO.md).'),
     azioni(
       !mancanti.length && bottone('Prepara una prova', () => app.vai('preparazione', id)),
-      indietro(app, 'elenco', c.gruppo),
+      indietro(app),
     ),
     el('h2', {}, 'Consegna'),
     el('p', {}, c.consegna),

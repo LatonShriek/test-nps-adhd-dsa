@@ -13,7 +13,7 @@ Finché non ci sono le autorizzazioni (etica, consenso, protezione dei dati) e l
 ## Come metterla in funzione (nell'ordine)
 1. **GitHub** (qui sotto): carica i file.
 2. **Backend**: `docs/BACKEND.md` (Supabase, poi Cloudflare Workers).
-3. **Audio delle cifre**: `docs/AUDIO.md`. Senza, A1 resta bloccato.
+3. **Audio**: ora ci sono voci sintetiche provvisorie. Prima della raccolta vanno sostituite (`docs/AUDIO.md`).
 4. **Tablet**: apri l'indirizzo, accedi, "Calibra lo schermo" con un righello, aggiungi l'app alla schermata Home.
 5. **Collaudo**: segui l'elenco in fondo a questa pagina.
 

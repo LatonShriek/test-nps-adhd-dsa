@@ -18,7 +18,7 @@ export const compitoF2 = {
   gruppo: `ricerca`,
   nome: `Rievocazione in sequenza`,
   misura: `Mantenimento in sequenza, riorganizzazione, ripasso verbale`,
-  versione: `r2-0.1-provvisoria`,
+  versione: `r2-0.2-provvisoria`,
   eta: [6, 110],
   risposta: `tempo`,
   consegna: `Per l’esaminatore: scegli il materiale. Nel verbale il bambino risponde a voce e tu digiti. Nel visuospaziale tocca il bambino.`,

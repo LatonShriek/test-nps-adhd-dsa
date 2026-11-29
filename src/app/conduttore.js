@@ -27,6 +27,8 @@ export async function conduci(app, compito, seduta, scansioneMs = 1500) {
   }
   await salva();
   app.occupato = true;
+  // Tasto Indietro del browser o del tablet: se c'è una prova in corso apre la pausa dell'esaminatore.
+  app.alTastoIndietro = () => palco.inProva && palco.interrompi('tasto Indietro durante la prova');
   let motivo = '';
   try {
     await palco.chiedi(`${compito.codice} · ${compito.nome}`, compito.consegna, ['Inizia']);
@@ -49,6 +51,7 @@ export async function conduci(app, compito, seduta, scansioneMs = 1500) {
   palco.chiudi();
   await schermoAcceso?.release().catch(() => {});
   app.occupato = false;
+  app.alTastoIndietro = null;
   app.sincronizza();
   app.vai('risultati', seduta);
 }

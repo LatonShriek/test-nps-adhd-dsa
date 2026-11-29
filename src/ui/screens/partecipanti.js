@@ -4,6 +4,7 @@ import { GRUPPI, COVARIATE, controllaPartecipante } from '../../domain/sessione/
 
 export async function schermataPartecipanti(app, daModificare = null) {
   const elenco = (await app.archivio.partecipanti()).sort((a, b) => a.codice.localeCompare(b.codice));
+  if (app.schermata !== 'partecipanti') return; // l’utente è già andato altrove
   const p = daModificare ?? { codice: '', sesso: '', gruppo: '', covariate: {} };
   const codice = el('input', { type: 'text', autocomplete: 'off', maxlength: '20', value: p.codice });
   codice.disabled = Boolean(daModificare);

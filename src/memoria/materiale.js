@@ -66,7 +66,7 @@ export async function wr(e, t) {
     }
     return {
       descrizione: {
-        voce: `registrata`,
+        voce: `sintetica provvisoria preregistrata (Kokoro: if_sara e im_nicola)`,
       },
       async di(t, n = `prima`) {
         let a = performance.now();
@@ -75,7 +75,7 @@ export async function wr(e, t) {
           {
             inizio: a,
             fine: performance.now(),
-            fonte: `registrata`,
+            fonte: `file sintetico`,
           }
         );
       },

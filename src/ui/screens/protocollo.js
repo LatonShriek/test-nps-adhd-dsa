@@ -23,16 +23,17 @@ export function schermataOrdine(app) {
     el('p', {}, 'Dal protocollo: due sessioni a 3–14 giorni, ordine bilanciato e rotazione a quadrato latino. Qui il quadrato è ciclico e le sessioni si alternano [C]: bilancia le posizioni, non le sequenze tra compiti. B2, opzionale, non è nella rotazione.'),
     campo('Numero progressivo del partecipante', numero),
     esito,
-    azioni(indietro(app, 'elenco', 'protocollo')),
+    azioni(indietro(app)),
   );
 }
 
 export async function schermataContrasti(app) {
   const righe = contrastiPerCodice(await app.archivio.tutti(), trovaCompito);
+  if (app.schermata !== 'contrasti') return; // l’utente è già andato altrove
   schermata(
     'Contrasti per codice',
     avviso('Ultima prova conclusa di ogni test su questo tablet. Leggere sempre i controlli della singola prova. K2 richiede punteggi z sui controlli: si calcola fuori dall’app.'),
     tabella(['Codice', ...NOMI_CONTRASTI], righe.map(([codice, ...v]) => [codice, ...v.map(formattaValore)])),
-    azioni(indietro(app, 'elenco', 'protocollo')),
+    azioni(indietro(app)),
   );
 }

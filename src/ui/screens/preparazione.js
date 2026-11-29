@@ -36,6 +36,7 @@ function moduloImpostazioni(compito, anni) {
 export async function schermataPreparazione(app, id) {
   const compito = trovaCompito(id);
   const partecipanti = await app.archivio.partecipanti();
+  if (app.schermata !== 'preparazione') return; // l’utente è già andato altrove
   const codice = el('select', {}, ...partecipanti.map((p) => el('option', { value: p.codice }, p.codice)));
   codice.value = app.ultimoCodice ?? partecipanti[0]?.codice ?? '';
   const anni = el('input', { type: 'number', inputmode: 'numeric', value: String(app.ultimaEta?.[0] ?? 10) });
@@ -118,6 +119,6 @@ export async function schermataPreparazione(app, id) {
     ),
     el('label', { class: 'spunta' }, conferma, testoConferma),
     errori,
-    azioni(avviaTasto, indietro(app, 'compito', id)),
+    azioni(avviaTasto, indietro(app)),
   );
 }

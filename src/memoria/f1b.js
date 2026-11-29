@@ -74,7 +74,7 @@ export const compitoF1B = {
   gruppo: `ricerca`,
   nome: `Riconoscimento di legami`,
   misura: `Legami tra due informazioni`,
-  versione: `r1b-0.1-provvisoria`,
+  versione: `r1b-0.2-provvisoria`,
   eta: [6, 110],
   risposta: `tempo`,
   consegna: `Per l’esaminatore: scegli il tipo di coppia. La regola compare prima degli esempi.`,

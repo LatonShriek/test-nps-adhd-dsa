@@ -13,7 +13,7 @@ export const compitoF1A = {
   gruppo: `ricerca`,
   nome: `Riconoscimento di elementi`,
   misura: `Mantenimento, focus, interferenza e riconoscimento finale`,
-  versione: `r1a-0.1-provvisoria`,
+  versione: `r1a-0.2-provvisoria`,
   eta: [6, 110],
   risposta: `tempo`,
   consegna: `Per l’esaminatore: scegli il materiale. La regola compare prima degli esempi e va letta al bambino. Alla fine, per parole e figure, c’è un riconoscimento di ciò che è già comparso.`,

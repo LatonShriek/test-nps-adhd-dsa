@@ -60,7 +60,7 @@ export const compitoF1C = {
   gruppo: `ricerca`,
   nome: `Filtro di elementi`,
   misura: `Tenere fuori ciò che va ignorato`,
-  versione: `r1c-0.1-provvisoria`,
+  versione: `r1c-0.2-provvisoria`,
   eta: [6, 110],
   risposta: `tempo`,
   consegna: `Per l’esaminatore: scegli il materiale. Nel verbale fai sentire prima le due voci.`,
@@ -85,7 +85,7 @@ export const compitoF1C = {
     },
   ],
   mancante: [
-    `Con la voce sintetica le due voci possono differire solo nel tono: distinzione non verificata.`,
+    `Le due voci (femminile e maschile) sono sintesi vocali provvisorie: comprensione e distinzione non verificate con ascoltatori.`,
     `Attendibilità, validità, norme.`,
   ],
   async esegui(e) {

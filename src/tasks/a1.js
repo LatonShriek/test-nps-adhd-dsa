@@ -44,7 +44,7 @@ export const compitoA1 = {
   gruppo: `protocollo`,
   nome: `Span di cifre`,
   misura: `Mantenimento e manipolazione di materiale verbale`,
-  versione: `a1-span-0.2-provvisoria`,
+  versione: `a1-span-0.3-provvisoria`,
   eta: [6, 17],
   risposta: `tempo`,
   consegna: `Per l’esaminatore: tieni tu il tablet. La regola di ogni parte compare prima di iniziarla e va letta al bambino. Dopo ogni sequenza il bambino risponde a voce e tu digiti ciò che dice.`,
@@ -83,8 +83,9 @@ export const compitoA1 = {
     },
     {
       nome: `Voce`,
-      valore: `registrata, la stessa per tutti`,
-      origine: [`U`],
+      valore: `PROVVISORIA, solo per il collaudo: sintesi vocale (Kokoro, voce if_sara) salvata in file, uguale per tutti. Da sostituire con la registrazione definitiva`,
+      origine: [`U`, `C`],
+      nota: `chiesta dall’autore il 29/11. Controllata solo con un riconoscitore automatico, non ascoltata da una persona`,
     },
     {
       nome: `Ritmo`,

@@ -9,10 +9,12 @@ const csv = (nome, testo) => scaricaFile(`${nome}_${oggi()}.csv`, testo, 'text/c
 export async function schermataDati(app) {
   const sedute = (await app.archivio.tutti()).sort((a, b) => b.creata.localeCompare(a.creata));
   const inAttesa = await app.archivio.daInviare();
+  if (app.schermata !== 'dati') return; // l’utente è già andato altrove
   const errori = inAttesa.filter(([, r]) => r.erroreInvio);
 
   async function invia() {
     const esito = await app.sincronizza();
+    if (app.schermata !== 'dati') return;
     await app.vai('dati');
     setTimeout(() => avvisoInPagina(`Inviati: ${esito.inviati}. Ancora da inviare: ${esito.rimasti}.`), 100);
   }

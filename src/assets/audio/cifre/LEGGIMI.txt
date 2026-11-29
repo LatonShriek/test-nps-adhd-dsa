@@ -1,2 +1,1 @@
-Metti qui le registrazioni delle cifre: 1.wav ... 9.wav (oppure .mp3). Vedi docs/AUDIO.md.
-Senza tutte e nove, il compito A1 resta bloccato.
+Cifre 1.wav ... 9.wav. ORA: sintesi vocale provvisoria (vedi docs/AUDIO.md). Da sostituire prima della raccolta.

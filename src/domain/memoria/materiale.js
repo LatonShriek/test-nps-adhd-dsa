@@ -79,7 +79,7 @@ export function mr(e, t = 20261128) {
 
 export const hr = mr(70);
 
-// Registrazioni facoltative; se mancano si usa la voce sintetica del dispositivo (solo collaudo).
+// Registrazioni in assets (ora sintesi vocale provvisoria); se ne manca una si usa la voce del dispositivo.
 export const vr = import.meta.glob('../../assets/audio/parole/*.{wav,mp3}', { eager: true, query: '?inline', import: 'default' });
 
 export const yr = import.meta.glob('../../assets/audio/cifre/*.{wav,mp3}', { eager: true, query: '?inline', import: 'default' });

@@ -5,6 +5,7 @@ import { creaSincronizzatore } from '../data/sync.js';
 import { leggiCalibrazione } from '../ui/calibrazione-dati.js';
 import { misuraFrequenza } from '../lib/frequenza.js';
 import { SCHERMATE } from './percorsi.js';
+import { creaNavigazione } from './navigazione.js';
 
 export async function creaApplicazione({ adattatore, remoto, operatore, esci }) {
   const app = {
@@ -14,10 +15,6 @@ export async function creaApplicazione({ adattatore, remoto, operatore, esci }) 
     occupato: false,
     ultimoInvio: null,
     pxPerMm: () => leggiCalibrazione()?.pxPerMm ?? null,
-    vai(nome, ...argomenti) {
-      app.schermata = nome;
-      SCHERMATE[nome](app, ...argomenti);
-    },
     async sincronizza() {
       app.ultimoInvio = await app.sincronizzatore.sincronizza();
       return app.ultimoInvio;
@@ -37,6 +34,16 @@ export async function creaApplicazione({ adattatore, remoto, operatore, esci }) 
       };
     },
   };
+  const navigazione = creaNavigazione({
+    mostra(nome, argomenti) {
+      app.schermata = nome;
+      return SCHERMATE[nome](app, ...argomenti);
+    },
+    occupato: () => app.occupato,
+    indietroDuranteProva: () => app.alTastoIndietro?.(),
+  });
+  app.vai = navigazione.vai;
+  app.indietro = navigazione.indietro;
   app.archivio = creaArchivio(adattatore, operatore.id);
   app.sincronizzatore = creaSincronizzatore(app.archivio, remoto);
   // Le prove rimaste "in corso" (app chiusa a metà) diventano interrotte.

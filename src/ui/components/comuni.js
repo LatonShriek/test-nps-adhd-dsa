@@ -7,8 +7,8 @@ export const scheda = (titolo, testo, ...azioni) =>
 
 export const azioni = (...figli) => el('div', { class: 'azioni' }, ...figli);
 
-export const indietro = (app, dove = 'inizio', ...argomenti) =>
-  bottone('Indietro', () => app.vai(dove, ...argomenti), 'secondario');
+// Torna alla schermata precedente, come il tasto Indietro del browser.
+export const indietro = (app) => bottone('Indietro', () => app.indietro(), 'secondario');
 
 export const AVVISO_FASE =
   CONFIG.fase === 'studio'

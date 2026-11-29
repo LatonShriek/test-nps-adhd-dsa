@@ -153,7 +153,7 @@ export const compitoF4 = {
   gruppo: `ricerca`,
   nome: `Aggiornamento`,
   misura: `Recupero, sostituzione, trasformazione e rimozione`,
-  versione: `r4-0.1-provvisoria`,
+  versione: `r4-0.2-provvisoria`,
   eta: [6, 110],
   risposta: `tempo`,
   consegna: `Per l’esaminatore: scegli il materiale. Il bambino tocca il tablet.`,

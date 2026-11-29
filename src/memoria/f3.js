@@ -33,7 +33,7 @@ export const compitoF3 = {
   gruppo: `ricerca`,
   nome: `Complex span a ritmo imposto`,
   misura: `Riattivazione con l’attenzione e condivisione delle risorse`,
-  versione: `r3-0.1-provvisoria`,
+  versione: `r3-0.2-provvisoria`,
   eta: [6, 110],
   risposta: `tempo`,
   consegna: `Per l’esaminatore: scegli il materiale. Il bambino tocca il tablet. Prima si prova il giudizio da solo, poi con il ricordo.`,

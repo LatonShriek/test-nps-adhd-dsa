@@ -66,6 +66,7 @@ export const Palco = class {
   misureReali;
   abort = new Set();
   pendente = null;
+  inProva = false;
   pulisci = [];
   audio = null;
   ascolti = new Set();
@@ -200,6 +201,15 @@ export const Palco = class {
   }
 
   async prova(e, t) {
+    this.inProva = true;
+    try {
+      return await this.ripetiFinoAValida(e, t);
+    } finally {
+      this.inProva = false;
+    }
+  }
+
+  async ripetiFinoAValida(e, t) {
     for (let n = !1; ; n = !0) {
       (this.abort.clear(), (this.pendente = null));
       try {

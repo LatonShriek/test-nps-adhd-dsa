@@ -1,1 +1,1 @@
-Registrazioni facoltative delle parole del modulo memoria di lavoro. Vedi docs/AUDIO.md.
+Parole del modulo memoria di lavoro. ORA: sintesi vocale provvisoria (vedi docs/AUDIO.md).

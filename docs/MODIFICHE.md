@@ -1,5 +1,19 @@
 # Registro delle modifiche (tracciabilità per la tesi)
 
+## 29/11/2026 – Tasto Indietro e voci provvisorie
+**Richieste dell'autore:** pulsante Indietro in ogni pagina, con lo stesso comportamento del tasto del browser; voci provvisorie di sintesi dove manca l'audio.
+
+**Indietro**
+- Ogni schermata, tranne accesso e schermata iniziale (non ne hanno una precedente), ha «Indietro». Torna alla schermata da cui si è arrivati, come il tasto del browser (prima andava a una destinazione fissa).
+- Durante un test il tasto del browser non cambia schermata. Se è in corso una prova apre la pausa dell'esaminatore: la prova è annullata, registrata e ripetuta. Tra una prova e l'altra non fa nulla.
+
+**Voci (cambia lo stimolo)**
+- Cifre di A1 e parole del modulo memoria di lavoro: file di sintesi vocale **provvisori** (vedi `AUDIO.md`, anche per i limiti del controllo). A1 non è più bloccato.
+- Nuove versioni: `a1-span-0.3-provvisoria`, `r1a`, `r1b`, `r1c`, `r2`, `r3`, `r4` → `0.2-provvisoria`. `f4` (solo spaziale) invariato. Prima, il modulo usava la voce del dispositivo.
+- Nessun cambiamento a tempi e punteggi.
+
+**Controlli:** 47 test automatici superati; compilazione riuscita; in un browser senza schermo: navigazione, Indietro durante A1, decodifica di tutti i file audio. Non ascoltati da una persona; non provati su tablet vero.
+
 ## 28/11/2026, 23 circa – Cloudflare Workers e scaricamento a pagine
 - Aggiunto `wrangler.jsonc` (soli file statici, cartella `dist`); riscritta la Parte 3 di `BACKEND.md` per Workers. Provato solo con `wrangler deploy --dry-run`, non con un account vero.
 - Corretto lo scaricamento dal server oltre 500 righe: l'ordinamento ora è univoco, così le pagine non ripetono né saltano righe.
