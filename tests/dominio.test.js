@@ -8,7 +8,8 @@ import { generatoreCasuale, indiciSegnale } from '../src/domain/statistica.js';
 import { sequenzaGoNoGo, ordineBlocchi, percentile } from '../src/domain/prove/b1.js';
 import { bloccoApprendimento } from '../src/domain/prove/b3.js';
 import { generaProveDurata } from '../src/domain/prove/b4.js';
-import { ordine } from '../src/domain/sessione/ordine.js';
+import { ordine, SESSIONI } from '../src/domain/sessione/ordine.js';
+import { Fi } from '../src/domain/memoria/f3.js';
 
 const caso = () => generatoreCasuale(42);
 const liste = (sequenze) => Object.entries(sequenze).flatMap(([n, l]) => l.map((s) => [Number(n), s]));
@@ -112,5 +113,24 @@ describe('altri compiti del protocollo', () => {
     expect(ordine(1).sessioni).toEqual(['A', 'B']);
     expect(ordine(2).sessioni).toEqual(['B', 'A']);
     expect(ordine(3).A[0]).toBe('A2');
+  });
+});
+
+describe('F4 nel protocollo (al posto di A3)', () => {
+  it('la sessione A è A1, A2, F4, A4', () => {
+    expect(SESSIONI.A).toEqual(['A1', 'A2', 'F4', 'A4']);
+  });
+  it('versione completa: 6 prove per carico, 36 passi, metà sostituzioni divise tra i due intervalli', () => {
+    for (const carico of [2, 3]) {
+      const prove = Fi('visuospaziale', carico, false);
+      expect(prove).toHaveLength(6);
+      const passi = prove.flatMap((p) => p.passi);
+      expect(passi).toHaveLength(36);
+      const sost = passi.filter((p) => p.operazione === 'sostituzione');
+      expect(sost).toHaveLength(18);
+      expect(sost.filter((p) => p.intervallo === 200)).toHaveLength(9);
+      // in ogni istante due disegni non occupano la stessa casella
+      for (const p of prove) expect(new Set(p.finali).size).toBe(carico);
+    }
   });
 });

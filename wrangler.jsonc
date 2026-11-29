@@ -1,0 +1,7 @@
+// Pubblicazione su Cloudflare Workers: soli file statici (nessun codice sul server).
+// "name" deve coincidere con il nome del Worker creato nel pannello di Cloudflare.
+{
+  "name": "test-nps-adhd-dsa",
+  "compatibility_date": "2026-11-12",
+  "assets": { "directory": "./dist" }
+}

@@ -10,7 +10,7 @@ export const REGOLA_RISPOSTA_A2 = `Tocca un quadrato alla volta. Quando hai fini
 
 export const consegnaParteA2 = (e) => `«${REGOLE_A2[e]} ${REGOLA_RISPOSTA_A2}»`;
 
-export const CONSEGNA_A2 = `Sullo schermo ci sono dei quadrati. Alcuni si accenderanno. Faremo tre giochi: prima di ognuno ti spiego la regola.`;
+export const CONSEGNA_A2 = `Sullo schermo ci sono dei quadrati. Alcuni si accenderanno. Faremo tre prove: prima di ognuna ti spiego la regola.`;
 
 export const partenzaA2 = (e) => (e <= 8 ? 2 : 3);
 

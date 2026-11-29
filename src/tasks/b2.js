@@ -19,7 +19,7 @@ export const compitoB2 = {
   gruppo: `protocollo`,
   nome: `Premio subito o dopo un’attesa (attesa reale)`,
   misura: `Sconto del ritardo (opzionale)`,
-  versione: `b2-0.2-provvisoria`,
+  versione: `b2-0.3-provvisoria`,
   eta: [6, 11],
   risposta: `tempo`,
   consegna: `Ogni volta puoi scegliere: 1 gettone subito, oppure 3 gettoni dopo aver aspettato. Scegli quello che preferisci: non c’è una risposta giusta.`,
@@ -61,9 +61,9 @@ export const compitoB2 = {
     },
     {
       nome: `Dopo la scelta immediata`,
-      valore: `nessuna attesa aggiunta: scegliendo subito la sessione si accorcia`,
+      valore: `prima compare il gettone, poi passa un’attesa pari a quella della scelta ritardata: scegliere subito non accorcia la prova`,
       origine: [`C`],
-      nota: `punto metodologico aperto, non nel registro D1–D16`,
+      nota: `proposta di Claude approvata dall’autore il 28/11/2026; non verificata in letteratura. La consegna non annuncia la regola`,
     },
     {
       nome: `Pratica`,
@@ -72,13 +72,12 @@ export const compitoB2 = {
     },
     {
       nome: `Versione ipotetica (dai 12 anni)`,
-      valore: `non realizzata: manca la tabella degli importi`,
+      valore: `non realizzata ed esclusa dal pilota (scelta dell’autore, 28/11/2026): manca la tabella degli importi`,
       origine: [`D12`],
     },
   ],
   mancante: [
-    `Versione ipotetica dai 12 anni: rinviata (D12).`,
-    `Da decidere: se dopo «subito» debba passare lo stesso tempo di «dopo».`,
+    `Versione ipotetica dai 12 anni: rinviata (D12) ed esclusa dal pilota.`,
   ],
   async esegui(e) {
     let t = e.s.config;
@@ -100,26 +99,30 @@ export const compitoB2 = {
             o = e.p.tasti(a.subitoA === `sinistra` ? dueTasti(n, r) : dueTasti(r, n)),
             s = await o.raccogli(i, null);
           o.togli();
-          let c = 0;
-          if (s.scelta === `dopo` && a.attesa > 0) {
-            let t = await e.p.disegna(disegnaBarraAttesa(0)),
-              n = t;
-            for (; n - t < a.attesa * 1e3;)
-              n = await e.p.disegna(disegnaBarraAttesa(Math.min(1, (n - t) / (a.attesa * 1e3))));
-            c = Math.round(n - t);
-          }
-          return (
-            await e.p.disegna(disegnaPremio(s.scelta === `dopo` ? 3 : 1)),
-            e.p.tono(e.p.oraAudio, 880, 120, 0.2),
-            await e.p.pausa(numero(t, `premioMs`)),
-            await e.p.disegna(``),
-            {
-              scelta: s.scelta,
-              tempo_scelta_ms: Math.round(s.rt),
-              attesa_effettiva_ms: c,
-              tipo_input: s.tipo,
-            }
-          );
+          let attendi = async () => {
+            let inizio = await e.p.disegna(disegnaBarraAttesa(0)),
+              ora = inizio;
+            for (; ora - inizio < a.attesa * 1e3;)
+              ora = await e.p.disegna(
+                disegnaBarraAttesa(Math.min(1, (ora - inizio) / (a.attesa * 1e3))),
+              );
+            return Math.round(ora - inizio);
+          };
+          let dopo = s.scelta === `dopo`,
+            prima = dopo && a.attesa > 0 ? await attendi() : 0;
+          await e.p.disegna(disegnaPremio(dopo ? 3 : 1));
+          e.p.tono(e.p.oraAudio, 880, 120, 0.2);
+          await e.p.pausa(numero(t, `premioMs`));
+          // dopo «subito» passa lo stesso tempo: scegliere subito non accorcia la prova
+          let pareggiata = s.scelta === `subito` && a.attesa > 0 ? await attendi() : 0;
+          await e.p.disegna(``);
+          return {
+            scelta: s.scelta,
+            tempo_scelta_ms: Math.round(s.rt),
+            attesa_effettiva_ms: prima,
+            attesa_dopo_subito_ms: pareggiata,
+            tipo_input: s.tipo,
+          };
         },
       );
     (await n(`pratica`, !0, 0, {

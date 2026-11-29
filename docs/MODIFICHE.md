@@ -1,5 +1,40 @@
 # Registro delle modifiche (tracciabilità per la tesi)
 
+## 28/11/2026, 23 circa – Cloudflare Workers e scaricamento a pagine
+- Aggiunto `wrangler.jsonc` (soli file statici, cartella `dist`); riscritta la Parte 3 di `BACKEND.md` per Workers. Provato solo con `wrangler deploy --dry-run`, non con un account vero.
+- Corretto lo scaricamento dal server oltre 500 righe: l'ordinamento ora è univoco, così le pagine non ripetono né saltano righe.
+
+## 28/11/2026, notte – F4 al posto di A3
+**Decisioni dell’autore:** togliere A3 e inserire **solo F4** come compito di aggiornamento; A1 e A2 restano (K1, K2); F1A–F3 restano nel modulo di ricerca; tra piano di tesi e protocollo **fa fede il protocollo**, con d = 0,4; i tempi di reazione non si aggiungono (domanda da porre al relatore). Ogni scelta va giustificata: nuovo documento `RAZIONALE.md`.
+
+**Programma**
+- A3 rimosso (tre file di codice). Le eventuali prove A3 già salvate non hanno più indici: se ne possono scaricare le prove.
+- Nuovo `F4 · Aggiornamento visuospaziale` nel protocollo, versione `f4-0.1-provvisoria`, 6–17 anni, stesso motore del modulo (`r4-0.1-provvisoria`, invariato). La scelta del solo materiale spaziale è di Claude, **da confermare**.
+- Sessione A: A1, A2, F4, A4.
+- B1: cambiata solo la descrizione della correzione di d′, che citava A3.
+
+**Scostamento dal protocollo scritto:** il protocollo prevede A3. Da riportare in tesi e pre-registrazione e da discutere con il relatore. K1–K6 non cambiano.
+
+**Controlli:** 38 test automatici superati; compilazione riuscita; prova automatica nel browser, con versione breve, di F4 (protocollo e modulo) e A2. Non provati su tablet vero né con bambini.
+
+Chiude i tre punti «Aperte» della sezione seguente.
+
+## 28/11/2026, sera – decisioni dell’autore (collaudo)
+**Modifiche al programma** (i dati di versioni diverse non vanno uniti):
+
+| Compito | Versione | Modifica |
+|---|---|---|
+| A2 | `a2-0.4-provvisoria` | consegna: «tre giochi: prima di ognuno» diventa «tre prove: prima di ognuna» |
+| B2 | `b2-0.3-provvisoria` | dopo «subito» compare il gettone e poi passa un’attesa pari a quella della scelta ritardata. Nuova colonna `attesa_dopo_subito_ms`. La consegna non annuncia la regola (punto aperto) |
+
+**Approvate dall’autore, valori modificabili e non validati:** regole di A4, B1, B2, B3, B4, B4c e B5 come descritte nell’app, comprese le aggiunte di A4 elencate sotto; 30 prove di calibrazione in B1 e finestra di 2000 ms in B5 (per il collaudo).
+
+**Rinviate:** differenze di durata di B4 a 6–8 anni (dopo il collaudo; la pausa resta com’è); livelli di altezza di B4c (da calibrare); consegne per età (dopo la prova di comprensione). La versione ipotetica di B2 è esclusa dal pilota.
+
+**Differenza dichiarata dal protocollo (scelta di Claude su delega, modificabile):** B4 e B4c usano etichette dei tasti diverse, mentre il protocollo chiede gli stessi tasti.
+
+**Aperte:** A3 (se togliere l’n-back), ruolo dei compiti di memoria di lavoro F1–F4 nella tesi, differenze tra piano di tesi e protocollo.
+
 ## 28/11/2026 – app 1.0.0 (collaudo)
 **Struttura.** Prototipo trasformato in applicazione web con accesso, ruoli, archivio sul tablet, invio a Supabase, CSV. Logica dei compiti ricostruita dal prototipo compilato (vedi ARCHITETTURA.md).
 
@@ -18,14 +53,14 @@
 
 Consegne: "in questo gioco" diventa "in questa prova". Nei materiali di memoria i nomi di animali restano come **parole**.
 
-**Aggiunte in A4, proposte da Claude e non ancora approvate** [C]:
+**Aggiunte in A4, proposte da Claude** [C] (approvate dall’autore la sera del 28/11):
 - 12 prove di pratica solo con risposta, prima di introdurre lo stop (campo modificabile);
 - frase: «A volte non riuscirai a fermarti: va bene, continua.»;
 - riscontro tra i blocchi (promemoria al bambino, numeri all'esaminatore).
 
 **Partecipanti:** 11 covariate e gruppo, esportati nel CSV.
 
-**Rimasta invariata:** la consegna approvata di A2 dice ancora «tre giochi».
+**Rimasta invariata in questa versione:** la consegna di A2 diceva ancora «tre giochi» (modificata dopo, vedi sotto).
 
 **Non realizzato:** consegne diverse per fascia d'età. Pausa di 3 minuti, premi non monetari e blocco del tablet restano all'esaminatore.
 

@@ -20,7 +20,7 @@ export const compitoA2 = {
   gruppo: `protocollo`,
   nome: `Corsi su tablet`,
   misura: `Mantenimento e manipolazione spaziale`,
-  versione: `a2-0.3-provvisoria`,
+  versione: `a2-0.4-provvisoria`,
   eta: [6, 17],
   risposta: `tempo`,
   consegna: CONSEGNA_A2,

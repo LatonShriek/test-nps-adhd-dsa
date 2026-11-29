@@ -30,7 +30,12 @@ export function creaRemoto(url, chiave) {
       const righe = [];
       for (let da = 0; ; da += 500) {
         const parte = controlla(
-          await sb.from(deposito).select('operatore_id, dati').order('codice').range(da, da + 499),
+          await sb
+            .from(deposito)
+            .select('operatore_id, dati')
+            .order('codice')
+            .order(deposito === 'sedute' ? 'id' : 'operatore_id')
+            .range(da, da + 499),
         );
         righe.push(...parte);
         if (parte.length < 500) break;

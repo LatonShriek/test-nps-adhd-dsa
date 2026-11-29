@@ -309,3 +309,27 @@ export const compitoF4 = {
     );
   },
 };
+
+// Versione del protocollo: stesso motore del modulo di ricerca, solo materiale visuospaziale.
+// Ha preso il posto di A3 (n-back) per decisione dell'autore del 28/11/2026: vedi docs/RAZIONALE.md.
+export const compitoF4Protocollo = {
+  ...compitoF4,
+  id: `f4`,
+  gruppo: `protocollo`,
+  nome: `Aggiornamento visuospaziale`,
+  versione: `f4-0.1-provvisoria`,
+  eta: [6, 17],
+  consegna: `Il bambino tocca il tablet. Leggi le istruzioni quando compaiono.`,
+  campi: () => [Or([`visuospaziale`]), Er],
+  parametri: [
+    {
+      ...compitoF4.parametri[0],
+      valore: `simbolo (cerchio, triangolo, croce, rombo) e casella di una griglia 3 × 3; 2 e poi 3 legami`,
+    },
+    { ...compitoF4.parametri[1], valore: `sostituzione (nuovo posto), nessun cambio (stesso posto ripresentato), trasformazione (freccia di una casella); legame uguale o diverso dal passo precedente` },
+    compitoF4.parametri[2],
+    compitoF4.parametri[3],
+    { ...compitoF4.parametri[4], valore: `passo a ritmo libero con «Fatto»; tempo dalla comparsa del contenuto` },
+  ],
+  mancante: compitoF4.mancante.filter((m) => !m.startsWith(`Trasformazione verbale`)),
+};

@@ -4,14 +4,15 @@ Applicazione web per tablet usata in una tesi. **Strumenti non validati, senza n
 Finché non ci sono le autorizzazioni (etica, consenso, protezione dei dati) e la conferma dei parametri, si usa **solo in collaudo**: prove tecniche o dati inventati, nessun partecipante reale.
 
 ## Cosa contiene
-- Protocollo: A1, A2, A3, A4 (sessione A) e B1, B2, B3, B4, B4c, B5 (sessione B).
-- Modulo di ricerca sulla memoria di lavoro: F1A, F1B, F1C, F2, F3, F4.
+- Protocollo: A1, A2, F4, A4 (sessione A) e B1, B2, B3, B4, B4c, B5 (sessione B). F4 ha sostituito A3 (n-back).
+- Giustificazione scientifica e metodologica di ogni scelta: [`docs/RAZIONALE.md`](docs/RAZIONALE.md). *(Non ancora caricato su GitHub.)*
+- Modulo di ricerca sulla memoria di lavoro: F1A, F1B, F1C, F2, F3, F4 (quest’ultimo anche in versione verbale).
 - Accesso con email e password dell'operatore. Ruoli: amministratore, esaminatore, analista.
 - Dati salvati sul tablet e inviati a Supabase quando c'è rete; esportazione CSV.
 
 ## Come metterla in funzione (nell'ordine)
 1. **GitHub** (qui sotto): carica i file.
-2. **Backend**: `docs/BACKEND.md` (Supabase, poi Cloudflare Pages).
+2. **Backend**: `docs/BACKEND.md` (Supabase, poi Cloudflare Workers).
 3. **Audio delle cifre**: `docs/AUDIO.md`. Senza, A1 resta bloccato.
 4. **Tablet**: apri l'indirizzo, accedi, "Calibra lo schermo" con un righello, aggiungi l'app alla schermata Home.
 5. **Collaudo**: segui l'elenco in fondo a questa pagina.
@@ -20,10 +21,10 @@ Finché non ci sono le autorizzazioni (etica, consenso, protezione dei dati) e l
 Un *repository* è la cartella del progetto su GitHub. Un *commit* è il salvataggio di una modifica.
 
 1. Su github.com: **New repository** → nome `test-nps-adhd-dsa` → **Private** → spunta **Add a README file** → **Create**.
-2. Decomprimi gli zip sul computer. Ogni zip contiene il **contenuto** di una cartella: estrailo in una cartella vuota con lo stesso nome (`src`, `public`, `docs`, `supabase`, `tests`).
+2. GitHub **non apre gli zip**: decomprimi `test-nps-aggiornato.zip` sul computer in una cartella vuota. Non caricare lo zip.
 3. Nel repository: **Add file → Upload files**. Trascina la **cartella intera** `src`. Nell'elenco i nomi devono iniziare con `src/` (non `src/src/`). Premi **Commit changes**. GitHub accetta al massimo 100 file per volta: carica **una cartella per volta**.
-4. Ripeti per `public`, `supabase`, `tests`, `docs`.
-5. Carica i file singoli: `package.json`, `package-lock.json`, `vite.config.js`, `README.md`, `REGOLE_DI_LAVORO.md`, `CLAUDE.md`.
+4. Ripeti per `public`, `supabase`, `tests`, `docs`. La cartella `supabase` va su GitHub come copia di riferimento (non contiene password né chiavi), ma **caricarla non configura il database**: lo script si incolla in Supabase, come spiegato in `docs/BACKEND.md`.
+5. Carica i file singoli: `package.json`, `package-lock.json`, `vite.config.js`, `wrangler.jsonc`, `README.md`, `REGOLE_DI_LAVORO.md`, `CLAUDE.md`.
 6. File che iniziano con un punto (spesso il computer li nasconde): usa **Add file → Create new file**, scrivi come nome il percorso completo e incolla il contenuto dalle copie in `docs/file-nascosti/`:
    - `.github/workflows/test.yml`
    - `.github/workflows/keepalive.yml`

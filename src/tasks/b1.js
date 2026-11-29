@@ -164,7 +164,7 @@ export const compitoB1 = {
     },
     {
       nome: `d′`,
-      valore: `stessa correzione (+0,5)/(n+1) di A3`,
+      valore: `correzione delle proporzioni: (successi + 0,5)/(n + 1)`,
       origine: [`C`],
     },
   ],

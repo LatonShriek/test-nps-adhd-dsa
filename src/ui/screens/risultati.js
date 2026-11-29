@@ -6,6 +6,17 @@ import { formattaValore } from '../../lib/formato.js';
 
 export function schermataRisultati(app, seduta) {
   const compito = trovaCompito(seduta.test);
+  if (!compito) {
+    schermata(
+      `Risultati · ${seduta.codice} · ${seduta.codiceTest}`,
+      avviso('Questo compito non fa più parte dell’app: gli indici non si calcolano. Le prove registrate si possono scaricare.'),
+      azioni(
+        bottone('Scarica prove (CSV)', () => void scaricaFile(`${seduta.test}_${seduta.codice}_prove.csv`, csvProve([seduta]), 'text/csv'), 'secondario'),
+        bottone('Torna all’inizio', () => app.vai('inizio')),
+      ),
+    );
+    return;
+  }
   const esiti = compito.esiti(seduta);
   const collega = (comando, chiave) => {
     comando.value = seduta[chiave];

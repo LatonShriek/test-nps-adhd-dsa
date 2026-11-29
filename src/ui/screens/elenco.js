@@ -1,6 +1,7 @@
 import { el, schermata, avviso, bottone } from '../dom.js';
 import { scheda, azioni, indietro, AVVISO_FASE } from '../components/comuni.js';
 import { COMPITI } from '../../tasks/registro.js';
+import { SESSIONI } from '../../domain/sessione/ordine.js';
 
 const TITOLI = {
   protocollo: ['Protocollo ADHD/DSA · 6–17 anni', 'I punti aperti usano le proposte D1–D16 come impostazioni provvisorie: nessuna raccolta dati finché non sono confermate.'],
@@ -27,7 +28,7 @@ export function schermataElenco(app, gruppo) {
     gruppo === 'protocollo'
       ? Object.entries(SESSIONE).flatMap(([lettera, nome]) => [
           el('h2', {}, nome),
-          carte(compiti.filter((c) => c.id.startsWith(lettera))),
+          carte(compiti.filter((c) => (SESSIONI.A.includes(c.codice) ? 'a' : 'b') === lettera)),
         ])
       : [carte(compiti)];
   schermata(

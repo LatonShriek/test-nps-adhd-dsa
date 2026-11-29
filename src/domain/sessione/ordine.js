@@ -1,6 +1,6 @@
 // Ordine di sessioni e compiti. Dal protocollo: due sessioni, ordine bilanciato e quadrato latino.
 // Il quadrato ciclico e l'alternanza A/B sono scelte di progetto [C]: bilanciano le posizioni, non le sequenze.
-export const SESSIONI = { A: ['A1', 'A2', 'A3', 'A4'], B: ['B1', 'B3', 'B4', 'B4c', 'B5'] };
+export const SESSIONI = { A: ['A1', 'A2', 'F4', 'A4'], B: ['B1', 'B3', 'B4', 'B4c', 'B5'] };
 const ruota = (v, k) => v.map((_, i) => v[(i + k) % v.length]);
 
 export function ordine(numero) {
