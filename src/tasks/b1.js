@@ -1,3 +1,4 @@
+import { NOME_VELOCITA_B1, velocitaB1 } from '../domain/prove/velocita.js';
 import { STIMOLI } from '../ui/stimoli.js';
 import { differenza, interoCasuale, serie } from '../domain/statistica.js';
 import { numero } from '../domain/origine.js';
@@ -82,7 +83,7 @@ export const compitoB1 = {
   gruppo: `protocollo`,
   nome: `Go/No-Go con e senza ricompensa`,
   misura: `Controllo dell’impulso con e senza premio`,
-  versione: `b1-0.2-provvisoria`,
+  versione: `b1-0.3-provvisoria`,
   eta: [6, 17],
   risposta: `tempo`,
   consegna: `Quando compare il cerchio, tocca il pulsante il più in fretta possibile. Quando compare il triangolo, non toccare.`,
@@ -259,6 +260,12 @@ export const compitoB1 = {
               valore: t.d,
             },
           ]),
+          {
+            nome: NOME_VELOCITA_B1,
+            valore: velocitaB1(e),
+            unita: `ms`,
+            ruolo: `esplorativo`,
+          },
           {
             nome: `rallentamento dopo errore`,
             valore: rallentamentoDopoErrore(e),

@@ -9,7 +9,7 @@ import { sequenzaGoNoGo, ordineBlocchi, percentile } from '../src/domain/prove/b
 import { bloccoApprendimento } from '../src/domain/prove/b3.js';
 import { generaProveDurata } from '../src/domain/prove/b4.js';
 import { ordine, SESSIONI } from '../src/domain/sessione/ordine.js';
-import { Fi } from '../src/domain/memoria/f3.js';
+import { Fi } from '../src/domain/memoria/f4.js';
 
 const caso = () => generatoreCasuale(42);
 const liste = (sequenze) => Object.entries(sequenze).flatMap(([n, l]) => l.map((s) => [Number(n), s]));

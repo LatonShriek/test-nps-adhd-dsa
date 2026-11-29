@@ -1,43 +1,5 @@
-import { H, V, er } from './liste.js';
+import { H } from './liste.js';
 import { interoCasuale, mescola, serie } from '../statistica.js';
-
-export function tr(e, t, n, r, i, a, o) {
-  let s = V(e),
-    c = {};
-  for (let e of n) {
-    c[e] = [];
-    let n = 0;
-    for (; c[e].length < r;) {
-      if (++n > 1e5) throw Error(`sequenze insufficienti a lunghezza ${e}`);
-      let r = mescola(s, t).slice(0, e),
-        l = r.join(`-`);
-      if (o.has(l) || (i && er(r) && n < 5e4)) continue;
-      let u = a ? 1 + ((c[e].length + e) % (e - 2)) : null;
-      (o.add(l),
-        c[e].push({
-          elementi: r,
-          segnato: u,
-        }));
-    }
-  }
-  return c;
-}
-
-export function nr(e, t, n, r, i) {
-  return mescola(
-    e,
-    serie(t, (e) => e % 2 == 0),
-  ).map((t) => {
-    let a = interoCasuale(e, 0, i - 1),
-      o = a;
-    if (!t) for (; o === a;) o = interoCasuale(e, 0, i - 1);
-    return {
-      si: t,
-      parola: interoCasuale(e, 0, (t ? n : r) - 1),
-      forme: [a, o],
-    };
-  });
-}
 
 export const rr = {
   su: [0, -1],
@@ -125,5 +87,3 @@ export function ar(e, t, n, r, i, a) {
     };
   });
 }
-
-export const or = (e) => e.split(` `);

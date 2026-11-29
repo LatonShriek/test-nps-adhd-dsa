@@ -27,11 +27,6 @@ export async function schermataInizio(app) {
           'Sessione A (A1, A2, F4, A4) e sessione B (B1–B5, B4c).',
           bottone('Apri il protocollo', vai('elenco', 'protocollo')),
         ),
-        scheda(
-          'Memoria di lavoro',
-          'Modulo di ricerca: F1A, F1B, F1C, F2, F3, F4.',
-          bottone('Apri la memoria di lavoro', vai('elenco', 'ricerca')),
-        ),
         scheda('Partecipanti', 'Codici pseudonimi e covariate del protocollo.', bottone('Apri', vai('partecipanti'))),
       ),
     el('p', {}, calibrazione ? `Schermo calibrato il ${formattaData(calibrazione.quando)}.` : ''),

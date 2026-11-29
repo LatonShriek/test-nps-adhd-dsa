@@ -1,3 +1,4 @@
+import { NOME_VELOCITA_B5, velocitaB5 } from '../domain/prove/velocita.js';
 import { elencoNumeri, interoCasuale, mescola, serie } from '../domain/statistica.js';
 import { numero } from '../domain/origine.js';
 import { dosePratica, eseguiProva, messaggioEsaminatore } from './svolgimento.js';
@@ -80,7 +81,7 @@ export const compitoB5 = {
   gruppo: `protocollo`,
   nome: `Preparazione temporale`,
   misura: `Uso del tempo che passa per prepararsi (esplorativo)`,
-  versione: `b5-0.2-provvisoria`,
+  versione: `b5-0.3-provvisoria`,
   eta: [6, 17],
   risposta: `tempo`,
   consegna: `Prima compare un punto, poi una freccia. Tocca il tasto nella direzione della freccia appena la vedi. Non toccare prima.`,
@@ -199,6 +200,12 @@ export const compitoB5 = {
             valore: t.sequenziale,
             unita: `ms`,
             ruolo: `primario`,
+          },
+          {
+            nome: NOME_VELOCITA_B5,
+            valore: velocitaB5(e),
+            unita: `ms`,
+            ruolo: `esplorativo`,
           },
           ...t.perAttesa.map((e) => ({
             nome: `media TR corretti, attesa ${e.a} ms (${e.n} prove)`,

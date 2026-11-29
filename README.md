@@ -6,7 +6,8 @@ Finché non ci sono le autorizzazioni (etica, consenso, protezione dei dati) e l
 ## Cosa contiene
 - Protocollo: A1, A2, F4, A4 (sessione A) e B1, B2, B3, B4, B4c, B5 (sessione B). F4 ha sostituito A3 (n-back).
 - Giustificazione scientifica e metodologica di ogni scelta: [`docs/RAZIONALE.md`](docs/RAZIONALE.md). *(Non ancora caricato su GitHub.)*
-- Modulo di ricerca sulla memoria di lavoro: F1A, F1B, F1C, F2, F3, F4 (quest’ultimo anche in versione verbale).
+- Un solo protocollo: il modulo di ricerca sulla memoria di lavoro è stato tolto il 29/11.
+- Tempi di risposta: mediane di B5 e di B1 senza ricompensa per un indice esplorativo di velocità.
 - Accesso con email e password dell'operatore. Ruoli: amministratore, esaminatore, analista.
 - Dati salvati sul tablet e inviati a Supabase quando c'è rete; esportazione CSV.
 

@@ -1,1 +1,0 @@
-Parole del modulo memoria di lavoro. ORA: sintesi vocale provvisoria (vedi docs/AUDIO.md).

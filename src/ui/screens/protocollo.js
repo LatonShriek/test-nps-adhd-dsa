@@ -1,7 +1,7 @@
 import { el, schermata, avviso, tabella, campo } from '../dom.js';
 import { azioni, indietro } from '../components/comuni.js';
 import { ordine } from '../../domain/sessione/ordine.js';
-import { contrastiPerCodice, NOMI_CONTRASTI } from '../../domain/sessione/contrasti.js';
+import { contrastiPerCodice, NOMI_CONTRASTI, velocitaPerCodice, NOMI_VELOCITA } from '../../domain/sessione/contrasti.js';
 import { trovaCompito } from '../../tasks/registro.js';
 import { formattaValore } from '../../lib/formato.js';
 
@@ -28,12 +28,17 @@ export function schermataOrdine(app) {
 }
 
 export async function schermataContrasti(app) {
-  const righe = contrastiPerCodice(await app.archivio.tutti(), trovaCompito);
+  const sedute = await app.archivio.tutti();
+  const righe = contrastiPerCodice(sedute, trovaCompito);
+  const velocita = velocitaPerCodice(sedute, trovaCompito);
   if (app.schermata !== 'contrasti') return; // l’utente è già andato altrove
   schermata(
     'Contrasti per codice',
     avviso('Ultima prova conclusa di ogni test su questo tablet. Leggere sempre i controlli della singola prova. K2 richiede punteggi z sui controlli: si calcola fuori dall’app.'),
     tabella(['Codice', ...NOMI_CONTRASTI], righe.map(([codice, ...v]) => [codice, ...v.map(formattaValore)])),
+    el('h2', {}, 'Velocità di risposta (esplorativo)'),
+    el('p', {}, 'Le due mediane restano separate: l’eventuale indice combinato richiede i controlli e si calcola fuori dall’app.'),
+    tabella(['Codice', ...NOMI_VELOCITA], velocita.map(([codice, ...v]) => [codice, ...v.map(formattaValore)])),
     azioni(indietro(app)),
   );
 }

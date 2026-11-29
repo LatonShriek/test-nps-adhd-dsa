@@ -113,7 +113,7 @@ export async function schermataPreparazione(app, id) {
     ),
     el(
       'details',
-      compito.gruppo === 'ricerca' ? { open: 'open' } : {},
+      {},
       el('summary', {}, 'Impostazioni del compito (le modifiche vengono registrate)'),
       impostazioni.contenitore,
     ),

@@ -1,5 +1,16 @@
 # Registro delle modifiche (tracciabilità per la tesi)
 
+## 29/11/2026, sera – Protocollo unico e indice di velocità
+**Decisioni dell’autore:** togliere F1A, F1B, F1C, F2, F3 e F4 verbale (sostituisce la decisione del 28/11 di tenerli in un modulo di ricerca); aggiungere l’indice esplorativo di velocità; B5 senza etichetta di circuito.
+
+- Tolti i compiti del modulo di ricerca, il relativo codice e le parole registrate. Restano A1, A2, F4, A4, B1, B2, B3, B4, B4c, B5. Il codice tolto è recuperabile dal commit `75988c6`.
+- F4 spaziale: codice semplificato togliendo il ramo verbale. Versione `f4-0.1-provvisoria` invariata: un test confronta sequenze e ordine delle domande con un’impronta presa prima della modifica; stimoli, tempi e punteggi non sono cambiati.
+- Le eventuali prove dei compiti tolti già salvate non hanno più indici: se ne possono scaricare le prove.
+- Velocità (punteggio nuovo): B1 e B5 riportano la mediana dei tempi corretti (B1: go con risposta nei blocchi senza ricompensa). Nuove versioni `b1-0.3-provvisoria` e `b5-0.3-provvisoria`; stimoli, tempi e raccolta dati invariati. In «Contrasti per codice» le due mediane sono affiancate. L’eventuale combinazione si calcola fuori dall’app. A4 escluso.
+- Aperto: soglie di affidabilità e correlazione per combinare le due mediane, da fissare prima di vedere i dati.
+
+**Controlli:** test automatici e compilazione superati; in un browser senza schermo F4 «breve» eseguito dall’inizio ai risultati. Non provato su tablet vero.
+
 ## 29/11/2026 – Tasto Indietro e voci provvisorie
 **Richieste dell'autore:** pulsante Indietro in ogni pagina, con lo stesso comportamento del tasto del browser; voci provvisorie di sintesi dove manca l'audio.
 

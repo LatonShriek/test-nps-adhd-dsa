@@ -1,9 +1,7 @@
-import { Bi, Fi, Ii, Pi } from '../domain/memoria/f3.js';
-import { Fr, _r, wr } from './materiale.js';
-import { Gi, Ki, Ui, qi } from '../domain/memoria/f4.js';
+import { Bi, Fi, Ii, Ki, Pi, Ui, qi } from '../domain/memoria/f4.js';
+import { _r } from './materiale.js';
 import { eseguiProva, messaggioEsaminatore } from '../tasks/svolgimento.js';
-import { Dr, Er, Or, U, ur } from '../domain/memoria/materiale.js';
-import { Gr, Hr } from './comune.js';
+import { Dr, Er, Or } from '../domain/memoria/materiale.js';
 import { STIMOLI } from '../ui/stimoli.js';
 import { ar } from '../domain/memoria/costruzione.js';
 import { V } from '../domain/memoria/liste.js';
@@ -27,7 +25,11 @@ export const Hi = (e) => `<g data-avviso="${e}">${_r(e, 30, 52, 12)}</g>`;
 export const Wi = (e) =>
   `<g data-freccia="${e}" transform="translate(170 52) rotate(${Ui[e]})"><path d="M-16-5H2V-14L18 0 2 14V5H-16Z" fill="#fff"/></g>`;
 
-export async function Ji(e, t, n, r, i, a, o) {
+const Gr = async (e, t, n) => {
+  await e.p.chiedi(t ? `Giusto` : `Non era così`, t ? `Bene.` : `Rileggi la regola: «${n}»`, [`Avanti`]);
+};
+
+export async function Ji(e, t, r, i, a, o) {
   let s = {
       materiale: t,
       carico: r.carico,
@@ -36,51 +38,43 @@ export async function Ji(e, t, n, r, i, a, o) {
     },
     c = [],
     l = await eseguiProva(e, i, a, s, async () => {
-      if (
-        ((c.length = 0),
-        await messaggioEsaminatore(e, `Pronti`, `Quando il bambino è pronto, tocca «Via».`, `Via`),
-        await e.p.pausa(600),
-        n)
-      ) {
-        (await e.p.disegna(Fr()), await e.p.pausa(500));
-        for (let [t, i] of r.iniziali.entries()) (await n.di(Gi(t)), await n.di(U[i]), await e.p.pausa(900));
-      } else
-        (await e.p.disegna(
-          Vi(
-            r.iniziali.map((e, t) => ({
-              c: e,
-              s: t,
-            })),
-          ),
+      c.length = 0;
+      await messaggioEsaminatore(e, `Pronti`, `Quando il bambino è pronto, tocca «Via».`, `Via`);
+      await e.p.pausa(600);
+      await e.p.disegna(
+        Vi(
+          r.iniziali.map((e, t) => ({
+            c: e,
+            s: t,
+          })),
         ),
-          await e.p.pausa(2e3 * r.carico));
-      (await e.p.disegna(n ? `` : Vi()), await e.p.pausa(1e3));
-      for (let [i, a] of r.passi.entries()) c.push(await Yi(e, t, n, a, i));
+      );
+      await e.p.pausa(2e3 * r.carico);
+      await e.p.disegna(Vi());
+      await e.p.pausa(1e3);
+      for (let [i, a] of r.passi.entries()) c.push(await Yi(e, a, i));
       let i = [];
-      for (let t of o)
-        if (n)
-          (await e.p.disegna(Fr()), await n.di(Gi(t)), (i[t] = Number((await Hr(e, `Il suo ultimo numero`, 1)).cifre)));
-        else {
-          let n = e.p.tasti(
-              Array.from(
-                {
-                  length: 9,
-                },
-                (e, t) => ({
-                  id: `c${t}`,
-                  etichetta: `casella ${t}`,
-                  x: Bi(t).x,
-                  y: Bi(t).y,
-                  l: Ii,
-                  a: Ii,
-                  classe: `zona`,
-                }),
-              ),
+      for (let t of o) {
+        let n = e.p.tasti(
+            Array.from(
+              {
+                length: 9,
+              },
+              (e, t) => ({
+                id: `c${t}`,
+                etichetta: `casella ${t}`,
+                x: Bi(t).x,
+                y: Bi(t).y,
+                l: Ii,
+                a: Ii,
+                classe: `zona`,
+              }),
             ),
-            r = await e.p.disegna(Vi() + Hi(t) + STIMOLI.testo(30, 74, `Dov’era?`, 6)),
-            a = await n.raccogli(r, null);
-          (await e.p.pausa(300), n.togli(), (i[t] = Number(a.scelta.slice(1))));
-        }
+          ),
+          r = await e.p.disegna(Vi() + Hi(t) + STIMOLI.testo(30, 74, `Dov’era?`, 6)),
+          a = await n.raccogli(r, null);
+        (await e.p.pausa(300), n.togli(), (i[t] = Number(a.scelta.slice(1))));
+      }
       await e.p.disegna(``);
       let a = r.finali.filter((e, t) => i[t] === e).length;
       return {
@@ -103,31 +97,28 @@ export async function Ji(e, t, n, r, i, a, o) {
   return (await e.salva(), l);
 }
 
-export async function Yi(e, t, n, r, i) {
-  (n ? (await e.p.disegna(Fr()), await n.di(Gi(r.legame))) : await e.p.disegna(Vi() + Hi(r.legame)),
-    await e.p.pausa(r.intervallo));
+export async function Yi(e, r, i) {
+  (await e.p.disegna(Vi() + Hi(r.legame)), await e.p.pausa(r.intervallo));
   let a = e.p.tasti(Ki),
-    o;
-  o = n
-    ? (await n.di(U[r.dopo])).fine
-    : await e.p.disegna(
-        Vi(
-          r.operazione === `trasformazione`
-            ? []
-            : [
-                {
-                  c: r.dopo,
-                  s: r.legame,
-                },
-              ],
-        ) +
-          Hi(r.legame) +
-          (r.direzione ? Wi(r.direzione) : ``),
-      );
+    o = await e.p.disegna(
+      Vi(
+        r.operazione === `trasformazione`
+          ? []
+          : [
+              {
+                c: r.dopo,
+                s: r.legame,
+              },
+            ],
+      ) +
+        Hi(r.legame) +
+        (r.direzione ? Wi(r.direzione) : ``),
+    );
+
   let s = await a.raccogli(o, null);
   return (
     a.togli(),
-    await e.p.disegna(n ? `` : Vi()),
+    await e.p.disegna(Vi()),
     await e.p.pausa(500),
     {
       blocco: ``,
@@ -147,27 +138,29 @@ export async function Yi(e, t, n, r, i) {
   );
 }
 
-export const compitoF4 = {
-  id: `r4`,
+// F4 ha preso il posto di A3 (n-back) per decisione dell’autore del 28/11/2026: vedi docs/RAZIONALE.md.
+// La condizione verbale e il modulo di ricerca sono stati tolti il 29/11/2026 (vedi docs/MODIFICHE.md).
+export const compitoF4Protocollo = {
+  id: `f4`,
   codice: `F4`,
-  gruppo: `ricerca`,
-  nome: `Aggiornamento`,
+  gruppo: `protocollo`,
+  nome: `Aggiornamento visuospaziale`,
   misura: `Recupero, sostituzione, trasformazione e rimozione`,
-  versione: `r4-0.2-provvisoria`,
-  eta: [6, 110],
+  versione: `f4-0.1-provvisoria`,
+  eta: [6, 17],
   risposta: `tempo`,
-  consegna: `Per l’esaminatore: scegli il materiale. Il bambino tocca il tablet.`,
-  campi: () => [Or([`verbale`, `visuospaziale`]), Er],
+  consegna: `Il bambino tocca il tablet. Leggi le istruzioni quando compaiono.`,
+  campi: () => [Or([`visuospaziale`]), Er],
   parametri: [
     {
       nome: `Legami`,
-      valore: `verbale: animale e cifra; spaziale: simbolo (cerchio, triangolo, croce, rombo) e casella di una griglia 3 × 3; 2 e poi 3 legami`,
+      valore: `simbolo (cerchio, triangolo, croce, rombo) e casella di una griglia 3 × 3; 2 e poi 3 legami`,
       origine: [`U`, `C`],
       nota: `la griglia sostituisce la tavola irregolare perché «di una casella» sia definito; simboli nominabili e di colore diverso`,
     },
     {
       nome: `Operazioni`,
-      valore: `sostituzione (nuovo valore), nessun cambio (stesso valore ripresentato), trasformazione (freccia, solo spaziale); legame uguale o diverso dal passo precedente`,
+      valore: `sostituzione (nuovo posto), nessun cambio (stesso posto ripresentato), trasformazione (freccia di una casella); legame uguale o diverso dal passo precedente`,
       origine: [`U`, `C`],
       nota: `adattamento di Claude ispirato alla scomposizione di Ecker e colleghi, vista solo in estratto: non è il loro compito. Le operazioni non sono isolate: «nessun cambio» richiede comunque lettura e confronto, la freccia anche un movimento mentale`,
     },
@@ -185,32 +178,20 @@ export const compitoF4 = {
     },
     {
       nome: `Tempi`,
-      valore: `passo a ritmo libero con «Fatto»; tempo dalla comparsa del contenuto, nel verbale dalla fine della parola`,
+      valore: `passo a ritmo libero con «Fatto»; tempo dalla comparsa del contenuto`,
       origine: [`U`, `C`],
     },
   ],
   mancante: [
     `Verifica che il bambino aggiorni a ogni passo e non solo alla fine.`,
-    `Trasformazione verbale senza calcolo o alfabeto.`,
     `Attendibilità dei punteggi basati sui tempi.`,
     `Validità, norme.`,
   ],
   async esegui(e) {
-    let t = e.s.config.materiale,
-      n =
-        t === `verbale`
-          ? await wr(
-              e.p,
-              [...ur.map((e, t) => Gi(t)), ...U.slice(1)].map((e) => ({
-                testo: e,
-                timbro: `prima`,
-              })),
-            )
-          : null;
-    (n && (e.s.extra.voce = n.descrizione),
-      await messaggioEsaminatore(e, `Regola`, `Leggi al bambino: «${qi[t]}»`, `Vai agli esempi`));
-    let r = ar(V(`f4-pratica-${t}`), 2, 2, t === `visuospaziale`, 200, Pi);
-    for (let i of r) await Gr(e, (await Ji(e, t, n, i, `pratica`, !0, [0, 1])).corretta, qi[t]);
+    let t = e.s.config.materiale;
+    await messaggioEsaminatore(e, `Regola`, `Leggi al bambino: «${qi[t]}»`, `Vai agli esempi`);
+    let r = ar(V(`f4-pratica-${t}`), 2, 2, !0, 200, Pi);
+    for (let i of r) await Gr(e, (await Ji(e, t, i, `pratica`, !0, [0, 1])).corretta, qi[t]);
     await messaggioEsaminatore(e, `Ora la prova`, `Da adesso non dire se la risposta è giusta.`, `Inizia`);
     for (let r of [2, 3]) {
       r === 3 && (await messaggioEsaminatore(e, `Pausa`, `Ora sono tre.`));
@@ -225,7 +206,7 @@ export const compitoF4 = {
             (e, t) => t,
           ),
         );
-        await Ji(e, t, n, a, `carico-${r}`, !1, o);
+        await Ji(e, t, a, `carico-${r}`, !1, o);
       }
     }
   },
@@ -278,21 +259,17 @@ export const compitoF4 = {
             unita: `ms`,
             ruolo: `esplorativo`,
           },
-          ...(e.config.materiale === `visuospaziale`
-            ? [
-                {
-                  nome: `trasformazione: tempo con freccia meno con sostituzione`,
-                  valore: q(
-                    differenza(
-                      r((e) => e.operazione === `trasformazione`),
-                      r(i),
-                    ),
-                  ),
-                  unita: `ms`,
-                  ruolo: `esplorativo`,
-                },
-              ]
-            : []),
+          {
+            nome: `trasformazione: tempo con freccia meno con sostituzione`,
+            valore: q(
+              differenza(
+                r((e) => e.operazione === `trasformazione`),
+                r(i),
+              ),
+            ),
+            unita: `ms`,
+            ruolo: `esplorativo`,
+          },
           {
             nome: `rimozione: tempo della sostituzione dopo intervallo breve meno dopo lungo`,
             valore: q(
@@ -308,28 +285,4 @@ export const compitoF4 = {
       }
     );
   },
-};
-
-// Versione del protocollo: stesso motore del modulo di ricerca, solo materiale visuospaziale.
-// Ha preso il posto di A3 (n-back) per decisione dell'autore del 28/11/2026: vedi docs/RAZIONALE.md.
-export const compitoF4Protocollo = {
-  ...compitoF4,
-  id: `f4`,
-  gruppo: `protocollo`,
-  nome: `Aggiornamento visuospaziale`,
-  versione: `f4-0.1-provvisoria`,
-  eta: [6, 17],
-  consegna: `Il bambino tocca il tablet. Leggi le istruzioni quando compaiono.`,
-  campi: () => [Or([`visuospaziale`]), Er],
-  parametri: [
-    {
-      ...compitoF4.parametri[0],
-      valore: `simbolo (cerchio, triangolo, croce, rombo) e casella di una griglia 3 × 3; 2 e poi 3 legami`,
-    },
-    { ...compitoF4.parametri[1], valore: `sostituzione (nuovo posto), nessun cambio (stesso posto ripresentato), trasformazione (freccia di una casella); legame uguale o diverso dal passo precedente` },
-    compitoF4.parametri[2],
-    compitoF4.parametri[3],
-    { ...compitoF4.parametri[4], valore: `passo a ritmo libero con «Fatto»; tempo dalla comparsa del contenuto` },
-  ],
-  mancante: compitoF4.mancante.filter((m) => !m.startsWith(`Trasformazione verbale`)),
 };
