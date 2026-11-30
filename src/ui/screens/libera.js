@@ -63,6 +63,7 @@ export function schermataLibera(app, id) {
       extra: { libera: true },
       dispositivo: await app.dispositivo(),
     });
+    // false: si è tornati indietro e questa schermata è di nuovo utilizzabile.
     if (!(await conduci(app, compito, seduta))) tasto.disabled = false;
   }
   const tasto = bottone('Avvia prova libera', () => void avvia());

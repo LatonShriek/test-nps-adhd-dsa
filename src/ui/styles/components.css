@@ -137,15 +137,6 @@
   border-color: #fff;
   min-width: 180px;
 }
-.esam {
-  color: #c3c9d3;
-  background: 0 0;
-  border-color: #6b7280;
-  justify-self: end;
-  min-height: 36px;
-  padding: 4px 10px;
-  font-size: .75rem;
-}
 .velo {
   background: var(--tavola);
   place-items: center;
@@ -295,6 +286,7 @@ button[aria-pressed=true] {
   padding: 4px 14px;
   font-size: .85rem;
 }
-body.prova-libera .esam {
-  visibility: hidden;
+.velo.sopra {
+  position: fixed;
+  z-index: 40;
 }

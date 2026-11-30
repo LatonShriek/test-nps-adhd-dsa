@@ -30,13 +30,6 @@ export const TavolaCorsi = class {
     },
     `Ricomincio`,
   );
-  esam = el(
-    `button`,
-    {
-      class: `esam`,
-    },
-    `Esaminatore (tenere premuto)`,
-  );
   scala;
   interrompi = null;
   pulisci = [];
@@ -93,17 +86,11 @@ export const TavolaCorsi = class {
           )
         : this.msg,
       this.fatto,
-      this.esam,
     );
     ((this.ricomincio.hidden = !0),
       (o.style.height = `${12 * a}px`),
       this.el.append(this.area, o),
       (this.fatto.hidden = !0));
-    let s = 0;
-    this.esam.addEventListener(`pointerdown`, () => {
-      s = window.setTimeout(() => this.interrompi?.(`pausa dell’esaminatore`), 1200);
-    });
-    for (let e of [`pointerup`, `pointerleave`, `pointercancel`]) this.esam.addEventListener(e, () => clearTimeout(s));
     (this.el.addEventListener(`contextmenu`, (e) => e.preventDefault()), document.body.append(this.el));
     let c = () => {
         document.hidden && this.interrompi?.(`app uscita dal primo piano`);

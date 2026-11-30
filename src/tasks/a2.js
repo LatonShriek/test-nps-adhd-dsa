@@ -66,7 +66,7 @@ export const compitoA2 = {
     },
     {
       nome: `Disturbi`,
-      valore: `«Esaminatore» tenuto premuto: prova annullata, salvata con il motivo, e stessa sequenza riproposta; interruzione automatica se l’app va in secondo piano o, a schermo calibrato, la tavola non ci sta più`,
+      valore: `«Indietro» durante la presentazione o la risposta: prova annullata, salvata con il motivo, e stessa sequenza riproposta; interruzione automatica se l’app va in secondo piano o, a schermo calibrato, la tavola non ci sta più`,
       origine: [`U`, `C`],
       nota: `coerente con A1 (R19). La seconda visione può facilitare il ricordo; la ripetizione è segnata. Dopo «Fatto» non si può annullare; nessun limite di ripetizioni`,
     },
@@ -198,13 +198,14 @@ export const compitoA2 = {
             );
           if (
             await n.chiedi(`Pausa · esaminatore`, `Motivo: ${c.interrotta}. La sequenza sarà ripetuta.`, [
-              `Riprendi`,
-              `Termina la seduta`,
+              `Continua la prova`,
+              `Esci e torna indietro`,
             ])
           )
             throw new SedutaTerminata();
         }
       };
+    e.p.tavola = n;
     try {
       for (let i of PARTI_SPAN) {
         await n.chiedi(

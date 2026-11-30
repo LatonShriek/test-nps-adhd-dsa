@@ -1,25 +1,10 @@
 // Conduce una prova: prepara il palco, salva ogni passo, chiude e passa ai risultati.
+// Restituisce false se si è tornati indietro: la schermata di partenza è ancora lì.
 import { consegnaPerEta } from '../domain/sessione/consegne.js';
 import { Palco } from '../ui/palco.js';
 import { SedutaTerminata } from '../ui/interruzioni.js';
 import { generatoreCasuale } from '../domain/statistica.js';
-import { bottone } from '../ui/dom.js';
-
-// Solo prove libere: tasto «Esci» sempre visibile, anche sopra le finestre tra una parte e l'altra.
-function preparaUscita(palco) {
-  let esci;
-  const richiesta = new Promise((fatto) => (esci = fatto));
-  const tasto = bottone('Esci dalla prova', () => esci(true), 'secondario esci-prova');
-  document.body.append(tasto);
-  document.body.classList.add('prova-libera');
-  return {
-    richiesta,
-    togli() {
-      tasto.remove();
-      document.body.classList.remove('prova-libera');
-    },
-  };
-}
+import { preparaIndietro } from './uscita.js';
 
 export async function conduci(app, compito, seduta, scansioneMs = 1500) {
   const hz = Number(seduta.dispositivo.frequenzaHz) || null;
@@ -28,8 +13,8 @@ export async function conduci(app, compito, seduta, scansioneMs = 1500) {
   seduta.dispositivo.misureReali = palco.misureReali;
   if (!hz) seduta.segnalazioni.push('frequenza dello schermo non misurata: assunti 60 Hz');
 
-  let erroreSegnato = false;
   const libera = Boolean(seduta.extra.libera);
+  let erroreSegnato = false;
   const salva = async () => {
     if (libera) return; // le prove libere non si salvano e non si inviano
     try {
@@ -46,10 +31,10 @@ export async function conduci(app, compito, seduta, scansioneMs = 1500) {
     // Non tutti i browser lo permettono: la prova continua.
   }
   app.occupato = true;
-  // Tasto Indietro del browser o del tablet: se c'è una prova in corso apre la pausa dell'esaminatore.
-  app.alTastoIndietro = () => palco.inProva && palco.interrompi('tasto Indietro durante la prova');
   const chiudi = async () => {
     palco.chiudi();
+    // Se si esce a metà, può restare aperta la tavola di A2.
+    palco.tavola?.chiudi();
     await schermoAcceso?.release().catch(() => {});
     app.occupato = false;
     app.alTastoIndietro = null;
@@ -61,32 +46,35 @@ export async function conduci(app, compito, seduta, scansioneMs = 1500) {
     return false;
   }
   await salva();
-  const uscita = libera ? preparaUscita(palco) : null;
+  const indietro = preparaIndietro(palco);
+  // Il tasto Indietro del browser o del tablet fa lo stesso di quello sullo schermo.
+  app.alTastoIndietro = indietro.premi;
   let motivo = '';
+  let uscito = false;
   try {
     const prova = compito.esegui({ s: seduta, p: palco, caso: generatoreCasuale(seduta.seme), salva });
-    if (uscita) {
-      prova.catch(() => {});
-      const uscito = await Promise.race([prova.then(() => false), uscita.richiesta]);
-      if (uscito) {
-        palco.termina();
-        uscita.togli();
-        await chiudi();
-        document.querySelectorAll('.tavola').forEach((t) => t.remove());
-        app.vai('libere');
-        return true;
-      }
-    } else await prova;
-    seduta.esito = 'conclusa';
+    prova.catch(() => {});
+    uscito = await Promise.race([prova.then(() => false), indietro.richiesta.then(() => true)]);
+    seduta.esito = uscito ? 'interrotta' : 'conclusa';
   } catch (e) {
     seduta.esito = 'interrotta';
-    if (!(e instanceof SedutaTerminata)) {
+    if (e instanceof SedutaTerminata) uscito = true;
+    else {
       motivo = e instanceof Error ? e.message : String(e);
       seduta.segnalazioni.push(`errore del programma: ${motivo}`);
     }
   }
-  uscita?.togli();
+  indietro.togli();
   if (palco.salti) seduta.segnalazioni.push(`${palco.salti} attese con fotogrammi in ritardo`);
+  if (uscito) {
+    // Quanto registrato resta (tranne nelle prove libere) e si ritrova in «Dati».
+    seduta.segnalazioni.push('compito interrotto: uscita prima della fine');
+    palco.termina();
+    await salva();
+    await chiudi();
+    if (!libera) app.sincronizza();
+    return false;
+  }
   await salva();
   await palco.chiedi(
     motivo ? 'La prova si è fermata' : 'Fine',

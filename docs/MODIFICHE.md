@@ -117,3 +117,11 @@ Richieste dell'autore. Stimoli, tempi e punteggi dei compiti non cambiano (versi
 - Partecipante: basta il codice; tasto «Salva e vai alle prove».
 - Dati di oggi (farmaco, stanchezza): facoltativi. In fase «studio» il farmaco non rilevato non blocca più la prova: resta una segnalazione. Restano richiesti età, conferma e, nello studio, calibrazione.
 - «Prove libere» (come gli esercizi liberi di TracciaN): senza partecipante, con tasto «Esci dalla prova». A differenza di una prova normale non vengono salvate né inviate; i risultati si possono scaricare alla fine.
+
+## 01/12/2026 – «Indietro» durante ogni esercizio
+Richiesta dell'autore. Stimoli, tempi e punteggi non cambiano.
+- Un solo tasto «← Indietro», visibile durante ogni compito (con partecipante o in prova libera). Sostituisce «Esaminatore (tenere premuto)» e «Esci dalla prova»; anche il tasto Indietro del browser fa lo stesso.
+- Se un tempo sta correndo, la prova in corso è annullata (e ripetuta se si continua). Altrimenti compare una conferma e nessuna nuova prova parte finché è aperta.
+- «Esci e torna indietro» riporta alla schermata di partenza. Con partecipante quanto registrato resta, con esito «interrotta» (in «Dati»); non entra nei contrasti. Nelle prove libere non resta nulla.
+- Corretto di conseguenza un difetto: la vecchia pausa premuta in alcune attese fuori dalle prove poteva fermare il compito con un errore.
+- Il tasto basta un tocco: il bambino può premerlo per sbaglio (serve comunque la conferma per uscire, ma una prova in corso viene annullata). Da osservare in collaudo.

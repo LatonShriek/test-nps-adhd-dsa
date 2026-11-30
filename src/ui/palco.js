@@ -55,19 +55,15 @@ export const Palco = class {
     class: `msg`,
     'aria-live': `polite`,
   });
-  esam = el(
-    `button`,
-    {
-      class: `esam`,
-    },
-    `Esaminatore (tenere premuto)`,
-  );
   scala;
   misureReali;
   abort = new Set();
   pendente = null;
   inProva = false;
   terminata = false;
+  sospeso = null; // promessa aperta finché si decide se tornare indietro
+  liberaSospensione = null;
+  tavola = null; // tavola propria di un compito (A2)
   pulisci = [];
   audio = null;
   ascolti = new Set();
@@ -94,15 +90,8 @@ export const Palco = class {
         class: `barra`,
       },
       this.msg,
-      el(`span`, {}),
-      this.esam,
     );
     ((a.style.height = `${12 * i}px`), this.el.append(this.area, a));
-    let o = 0;
-    this.esam.addEventListener(`pointerdown`, () => {
-      o = window.setTimeout(() => this.interrompi(`pausa dell’esaminatore`), 1200);
-    });
-    for (let e of [`pointerup`, `pointerleave`, `pointercancel`]) this.esam.addEventListener(e, () => clearTimeout(o));
     (this.el.addEventListener(`contextmenu`, (e) => e.preventDefault()), document.body.append(this.el));
     let s = () => {
         document.hidden && this.interrompi(`app uscita dal primo piano`);
@@ -123,9 +112,17 @@ export const Palco = class {
   interrompi(e) {
     this.abort.size ? [...this.abort].forEach((t) => t(e)) : (this.pendente = e);
   }
-  // Chiude le attese in corso e rifiuta le successive: usata per uscire da una prova libera.
+  sospendi() {
+    this.sospeso = new Promise((fatto) => (this.liberaSospensione = fatto));
+  }
+  riprendi() {
+    this.liberaSospensione?.();
+    this.sospeso = this.liberaSospensione = null;
+  }
+  // Chiude le attese in corso e rifiuta le successive: usata quando si esce da un compito.
   termina() {
     this.terminata = true;
+    this.riprendi();
     [...this.abort].forEach((f) => f(`uscita`));
   }
   attesa(e) {
@@ -218,6 +215,8 @@ export const Palco = class {
 
   async ripetiFinoAValida(e, t) {
     for (let n = !1; ; n = !0) {
+      await this.sospeso;
+      if (this.terminata) throw new SedutaTerminata();
       (this.abort.clear(), (this.pendente = null));
       try {
         return await e(n);
@@ -227,8 +226,8 @@ export const Palco = class {
         if (
           (await t(e.motivo),
           await this.chiedi(`Pausa · esaminatore`, `Motivo: ${e.motivo}. La prova è annullata e sarà ripetuta.`, [
-            `Riprendi`,
-            `Termina la seduta`,
+            `Continua la prova`,
+            `Esci e torna indietro`,
           ]))
         )
           throw new SedutaTerminata();
