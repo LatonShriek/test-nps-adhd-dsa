@@ -24,10 +24,10 @@ export async function schermataInizio(app) {
         { class: 'griglia' },
         scheda(
           'Protocollo ADHD/DSA',
-          'Sessione A (A1, A2, F4, A4) e sessione B (B1–B5, B4c).',
+          'Sessione A (A1, A2, F4, A4, B2) e sessione B (B1, B3, B4, B4c, B5).',
           bottone('Apri il protocollo', vai('elenco', 'protocollo')),
         ),
-        scheda('Partecipanti', 'Codici pseudonimi e covariate del protocollo.', bottone('Apri', vai('partecipanti'))),
+        scheda('Partecipanti', 'Codici pseudonimi, covariate e punteggi in cartella.', bottone('Apri', vai('partecipanti'))),
       ),
     el('p', {}, calibrazione ? `Schermo calibrato il ${formattaData(calibrazione.quando)}.` : ''),
     azioni(

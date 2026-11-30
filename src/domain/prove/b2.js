@@ -1,31 +1,33 @@
-import { elencoNumeri, mescola, quota, serie } from '../statistica.js';
+// B2: scelta tra premio piccolo dopo poco e premio grande dopo un'attesa lunga, in due condizioni.
+// Struttura dal compito di scelta con attesa (Marco et al., 2009: 2 s/1 punto contro 30 s/2 punti, 6–17 anni).
+import { differenza, mescola, quota, serie } from '../statistica.js';
 import { proveValide } from '../origine.js';
 
-export const generaProveAttesa = (e, t, n) =>
-  mescola(
-    e,
-    t.flatMap((e) =>
-      serie(n, (t) => ({
-        attesa: e,
-        subitoA: t % 2 ? `destra` : `sinistra`,
-      })),
-    ),
-  );
+export const CONDIZIONI_B2 = ['accorcia', 'uguale'];
 
-export function areaSottoCurva(e) {
-  if (e.length < 2) return null;
-  let t = [...e].sort((e, t) => e.x - t.x),
-    n = t.at(-1).x;
-  return t.slice(1).reduce((e, r, i) => e + (((r.x - t[i].x) / n) * (r.y + t[i].y)) / 2, 0);
+export const generaScelte = (caso, quante) =>
+  mescola(caso, serie(quante, (i) => ({ subitoA: i % 2 ? 'destra' : 'sinistra' })));
+
+// Secondi di attesa prima e dopo il premio. «uguale»: la prova dura lo stesso qualunque sia la scelta.
+export function durateAttesa(condizione, scelta, { attesaBreve, attesaLunga }) {
+  if (scelta === 'dopo') return { prima: Number(attesaLunga), dopo: 0 };
+  const resto = condizione === 'uguale' ? Number(attesaLunga) - Number(attesaBreve) : 0;
+  return { prima: Number(attesaBreve), dopo: resto };
 }
 
-export function scelteRitardate(e) {
-  return elencoNumeri(e.config, `attese`).map((t) => {
-    let n = proveValide(e).filter((e) => e.attesa_s === t);
-    return {
-      attesa: t,
-      n: n.length,
-      q: quota(n.filter((e) => e.scelta === `dopo`).length, n.length),
-    };
-  });
+export function indiciAttesa(seduta) {
+  const prove = proveValide(seduta);
+  const per = (c) => {
+    const p = prove.filter((x) => x.condizione === c);
+    return quota(p.filter((x) => x.scelta === 'dopo').length, p.length);
+  };
+  const conta = (c) => prove.filter((x) => x.condizione === c).length;
+  const accorcia = per('accorcia');
+  const uguale = per('uguale');
+  return {
+    accorcia,
+    uguale,
+    differenza: differenza(uguale, accorcia),
+    n: { accorcia: conta('accorcia'), uguale: conta('uguale') },
+  };
 }

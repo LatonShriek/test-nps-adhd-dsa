@@ -83,7 +83,7 @@ export const compitoB1 = {
   gruppo: `protocollo`,
   nome: `Go/No-Go con e senza ricompensa`,
   misura: `Controllo dell’impulso con e senza premio`,
-  versione: `b1-0.3-provvisoria`,
+  versione: `b1-0.4-provvisoria`,
   eta: [6, 17],
   risposta: `tempo`,
   consegna: `Quando compare il cerchio, tocca il pulsante il più in fretta possibile. Quando compare il triangolo, non toccare.`,
@@ -259,6 +259,7 @@ export const compitoB1 = {
               nome: `d′ ${e}`,
               valore: t.d,
             },
+            ...(e === `premio` ? [{ nome: `go premiati (quota)`, valore: t.premiati }] : []),
           ]),
           {
             nome: NOME_VELOCITA_B1,

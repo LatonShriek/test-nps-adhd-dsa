@@ -18,7 +18,7 @@ describe('indice esplorativo di velocità', () => {
     const prove = [
       { categoria: 'corretta', rt_ms: 300 }, { categoria: 'corretta', rt_ms: 350 },
       { categoria: 'anticipazione', rt_ms: 90 }, { categoria: 'errore di scelta', rt_ms: 900 },
-      { categoria: 'corretta', rt_ms: 100, pratica: true },
+      { categoria: 'corretta', rt_ms: 600, pratica: true },
     ];
     expect(velocitaB5({ prove })).toBe(325);
     expect(velocitaB5({ prove: [] })).toBeNull();
@@ -26,7 +26,7 @@ describe('indice esplorativo di velocità', () => {
   it('per codice: le due mediane restano separate e mancano se manca la prova', () => {
     const seduta = {
       codice: 'P1', test: 'b5', gruppo: 'protocollo', esito: 'conclusa', creata: '2026-11-29',
-      config: { attese: '600, 1200, 1800' }, extra: {},
+      config: { attese: '1000, 2000, 3000' }, extra: {}, versioneCompito: trovaCompito('b5').versione,
       prove: [{ categoria: 'corretta', rt_ms: 320, attesa_ms: 600, precedente_ms: null }],
     };
     expect(velocitaPerCodice([seduta], trovaCompito)).toEqual([['P1', 320, null]]);

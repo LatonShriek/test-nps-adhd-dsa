@@ -4,7 +4,7 @@ import { COMPITI } from '../../tasks/registro.js';
 import { SESSIONI } from '../../domain/sessione/ordine.js';
 
 const TITOLI = {
-  protocollo: ['Protocollo ADHD/DSA · 6–17 anni', 'I punti aperti usano le proposte D1–D16 come impostazioni provvisorie: nessuna raccolta dati finché non sono confermate.'],
+  protocollo: ['Protocollo ADHD/DSA · 6–17 anni', 'Versioni provvisorie, da collaudare: nessuna raccolta dati prima delle autorizzazioni. Due sessioni; l’ordine è nel pulsante qui sotto.'],
 };
 const SESSIONE = { a: 'Sessione A', b: 'Sessione B' };
 
@@ -17,7 +17,7 @@ export function schermataElenco(app, gruppo) {
       ...lista.map((c) =>
         scheda(
           `${c.codice} · ${c.nome}`,
-          c.misura + (c.id === 'b2' ? ' · opzionale, solo 6–11 anni' : ''),
+          c.misura,
           bottone('Apri', () => app.vai('compito', c.id)),
         ),
       ),

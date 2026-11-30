@@ -20,6 +20,6 @@ describe('F4 dopo la rimozione del modulo di ricerca', () => {
   it('nell’app restano solo i compiti del protocollo', () => {
     const codici = COMPITI.map((c) => c.codice);
     expect(COMPITI.every((c) => c.gruppo === 'protocollo')).toBe(true);
-    expect([...codici].sort()).toEqual([...SESSIONI.A, ...SESSIONI.B, 'B2'].sort());
+    expect([...codici].sort()).toEqual([...SESSIONI.A, ...SESSIONI.B].sort());
   });
 });

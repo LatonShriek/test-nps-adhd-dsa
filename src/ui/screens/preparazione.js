@@ -3,6 +3,7 @@ import { azioni, indietro, AVVISO_FASE } from '../components/comuni.js';
 import { trovaCompito } from '../../tasks/registro.js';
 import { controllaEta, leggiImpostazioni, nuovaSeduta } from '../../domain/sessione/preparazione.js';
 import { conduci } from '../../app/conduttore.js';
+import { DATI_SEDUTA, controllaDatiSeduta } from '../../domain/sessione/partecipante.js';
 import { CONFIG } from '../../config.js';
 import { leggiCalibrazione } from '../calibrazione-dati.js';
 
@@ -45,6 +46,7 @@ export async function schermataPreparazione(app, id) {
   const scansione = el('input', { type: 'number', inputmode: 'numeric', min: '500', step: '100', value: '1500' });
   const impostazioni = moduloImpostazioni(compito, anni);
   const conferma = el('input', { type: 'checkbox' });
+  const datiSeduta = DATI_SEDUTA.map((d) => [d, d.opzioni ? menu(d.opzioni) : el('input', { type: 'text', maxlength: '5' })]);
   const testoConferma =
     CONFIG.fase === 'studio'
       ? 'Confermo: consenso e assenso raccolti secondo il protocollo approvato'
@@ -57,6 +59,8 @@ export async function schermataPreparazione(app, id) {
     const eta = [Number(anni.value), Number(mesi.value)];
     const letto = impostazioni.leggi();
     const problemi = [...controllaEta(...eta, compito.eta), ...letto.errori];
+    const diOggi = Object.fromEntries(datiSeduta.map(([d, c]) => [d.id, c.value.trim()]));
+    problemi.push(...controllaDatiSeduta(diOggi, CONFIG.fase === 'studio'));
     if (!scelta) problemi.push('Creare prima il partecipante.');
     if (!conferma.checked) problemi.push('Spuntare la conferma.');
     if (CONFIG.fase === 'studio' && !leggiCalibrazione()) problemi.push('Calibrare lo schermo.');
@@ -88,7 +92,7 @@ export async function schermataPreparazione(app, id) {
       seme: crypto.getRandomValues(new Uint32Array(1))[0],
       creata: new Date().toISOString(),
       // Copia delle covariate al momento della prova.
-      extra: { gruppoPartecipante: scelta.gruppo, covariate: { ...scelta.covariate } },
+      extra: { gruppoPartecipante: scelta.gruppo, covariate: { ...scelta.covariate, ...diOggi } },
       dispositivo: await app.dispositivo(),
     });
     const ms = Number(scansione.value) || 1500;
@@ -111,6 +115,8 @@ export async function schermataPreparazione(app, id) {
       compito.risposta === 'libera' && campo('Modo di risposta (condizioni da validare separatamente)', modo),
       compito.risposta === 'libera' && campo('Scansione del sensore (ms)', scansione),
     ),
+    el('h2', {}, 'Dati di oggi'),
+    el('div', { class: 'modulo' }, ...datiSeduta.map(([d, c]) => campo(d.nome, c))),
     el(
       'details',
       {},

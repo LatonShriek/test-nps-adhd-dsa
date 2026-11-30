@@ -109,7 +109,7 @@ export const compitoA4 = {
   gruppo: `protocollo`,
   nome: `Stop-signal`,
   misura: `Inibizione di una risposta avviata`,
-  versione: `a4-0.2-provvisoria`,
+  versione: `a4-0.3-provvisoria`,
   eta: [6, 17],
   risposta: `tempo`,
   consegna: `Comparirà una freccia. Tocca subito il tasto nella direzione della freccia. Se compare il bordo arancione insieme a un suono, non toccare. Non aspettare il segnale: rispondi in fretta. A volte non riuscirai a fermarti: va bene, continua.`,

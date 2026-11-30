@@ -14,13 +14,42 @@ export const COVARIATE = [
   { id: 'studiGenitori', nome: 'Anni di studio dei genitori (media)', tipo: 'numero' },
   { id: 'farmaco', nome: 'Farmaco (sostanza)', tipo: 'testo' },
   { id: 'farmacoDose', nome: 'Dose (mg)', tipo: 'numero' },
-  { id: 'farmacoOra', nome: 'Ora dell’ultima assunzione (hh:mm)', tipo: 'testo' },
   { id: 'scalaSintomi', nome: 'Scala dei sintomi: nome', tipo: 'testo' },
   { id: 'scalaPunteggio', nome: 'Scala dei sintomi: punteggio', tipo: 'numero' },
   { id: 'lettura', nome: 'Lettura: punteggio (strumento nel protocollo)', tipo: 'testo' },
   { id: 'calcolo', nome: 'Calcolo: punteggio (strumento nel protocollo)', tipo: 'testo' },
   { id: 'familiaritaTablet', nome: 'Familiarità col tablet (1–5)', tipo: 'scala' },
+  { id: 'sottotipoDsa', nome: 'DSA: codici dei disturbi (es. F81.0)', tipo: 'testo' },
+  { id: 'scrittura', nome: 'Scrittura: punteggio (con strumento)', tipo: 'testo' },
+  // Punteggi già presenti in cartella: non si ripetono le valutazioni. Mesi trascorsi, mai date.
+  { id: 'wiscVersione', nome: 'Cartella · scala Wechsler usata (es. WISC-V)', tipo: 'testo' },
+  { id: 'wiscQit', nome: 'Cartella · Wechsler QIT', tipo: 'numero' },
+  { id: 'wiscIcv', nome: 'Cartella · Wechsler ICV', tipo: 'numero' },
+  { id: 'wiscIvs', nome: 'Cartella · Wechsler IVS', tipo: 'numero' },
+  { id: 'wiscIrf', nome: 'Cartella · Wechsler IRF', tipo: 'numero' },
+  { id: 'wiscIml', nome: 'Cartella · Wechsler IML', tipo: 'numero' },
+  { id: 'wiscIve', nome: 'Cartella · Wechsler IVE', tipo: 'numero' },
+  { id: 'wiscMesi', nome: 'Cartella · mesi dalla scala Wechsler', tipo: 'numero' },
+  { id: 'biaPunteggi', nome: 'Cartella · BIA: prove e punteggi', tipo: 'testo', max: 200 },
+  { id: 'biaMesi', nome: 'Cartella · mesi dalla BIA', tipo: 'numero' },
+  { id: 'nepsyPunteggi', nome: 'Cartella · NEPSY-II: prove e punteggi', tipo: 'testo', max: 200 },
+  { id: 'nepsyMesi', nome: 'Cartella · mesi dalla NEPSY-II', tipo: 'numero' },
 ];
+
+// Dati che cambiano da un incontro all'altro: si chiedono a ogni prova.
+export const DATI_SEDUTA = [
+  { id: 'farmacoOggi', nome: 'Farmaco per ADHD assunto oggi', opzioni: [['', 'non rilevato'], ['no', 'no'], ['si', 'sì']] },
+  { id: 'farmacoOra', nome: 'Se sì: ora dell’assunzione (hh:mm)' },
+  { id: 'stanchezza', nome: 'Stanchezza riferita prima della prova (1–5)', opzioni: [['', 'non rilevata'], ...['1', '2', '3', '4', '5'].map((v) => [v, v])] },
+];
+
+export function controllaDatiSeduta({ farmacoOggi = '', farmacoOra = '' }, richiesti = false) {
+  const errori = [];
+  if (richiesti && !farmacoOggi) errori.push('Indicare se il farmaco è stato assunto oggi.');
+  if (farmacoOra && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(farmacoOra)) errori.push('Ora del farmaco: formato hh:mm.');
+  if (farmacoOggi === 'si' && richiesti && !farmacoOra) errori.push('Indicare l’ora di assunzione.');
+  return errori;
+}
 
 export const codiceValido = (c) => /^[A-Za-z0-9_-]{2,20}$/.test(c);
 
@@ -32,7 +61,7 @@ export function controllaPartecipante({ codice, covariate = {} }) {
     if (!v) continue;
     if (c.tipo === 'numero' && !Number.isFinite(Number(v.replace(',', '.')))) errori.push(`${c.nome}: serve un numero.`);
     if (c.tipo === 'scala' && !/^[1-5]$/.test(v)) errori.push(`${c.nome}: da 1 a 5.`);
-    if (v.length > 40) errori.push(`${c.nome}: al massimo 40 caratteri.`);
+    if (v.length > (c.max ?? 40)) errori.push(`${c.nome}: al massimo ${c.max ?? 40} caratteri.`);
   }
   return errori;
 }

@@ -1,4 +1,5 @@
 // Conduce una prova: prepara il palco, salva ogni passo, chiude e passa ai risultati.
+import { consegnaPerEta } from '../domain/sessione/consegne.js';
 import { Palco } from '../ui/palco.js';
 import { SedutaTerminata } from '../ui/interruzioni.js';
 import { generatoreCasuale } from '../domain/statistica.js';
@@ -31,7 +32,7 @@ export async function conduci(app, compito, seduta, scansioneMs = 1500) {
   app.alTastoIndietro = () => palco.inProva && palco.interrompi('tasto Indietro durante la prova');
   let motivo = '';
   try {
-    await palco.chiedi(`${compito.codice} · ${compito.nome}`, compito.consegna, ['Inizia']);
+    await palco.chiedi(`${compito.codice} · ${compito.nome}`, consegnaPerEta(compito, seduta.etaAnni), ['Inizia']);
     await compito.esegui({ s: seduta, p: palco, caso: generatoreCasuale(seduta.seme), salva });
     seduta.esito = 'conclusa';
   } catch (e) {

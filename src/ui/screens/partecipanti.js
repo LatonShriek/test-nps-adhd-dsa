@@ -14,7 +14,7 @@ export async function schermataPartecipanti(app, daModificare = null) {
   gruppo.value = p.gruppo;
   const comandi = COVARIATE.map((c) => [
     c,
-    el('input', { type: 'text', autocomplete: 'off', maxlength: '40', value: p.covariate[c.id] ?? '' }),
+    el('input', { type: 'text', autocomplete: 'off', maxlength: String(c.max ?? 40), value: p.covariate[c.id] ?? '' }),
   ]);
   const errori = el('p', { class: 'avviso', role: 'alert' });
   errori.hidden = true;
@@ -49,7 +49,7 @@ export async function schermataPartecipanti(app, daModificare = null) {
     el(
       'details',
       daModificare ? { open: 'open' } : {},
-      el('summary', {}, 'Covariate del protocollo (facoltative qui)'),
+      el('summary', {}, 'Covariate e punteggi in cartella (facoltativi qui)'),
       el('div', { class: 'modulo' }, ...comandi.map(([c, i]) => campo(c.nome, i))),
     ),
     errori,

@@ -4,7 +4,7 @@ Applicazione web per tablet usata in una tesi. **Strumenti non validati, senza n
 Finché non ci sono le autorizzazioni (etica, consenso, protezione dei dati) e la conferma dei parametri, si usa **solo in collaudo**: prove tecniche o dati inventati, nessun partecipante reale.
 
 ## Cosa contiene
-- Protocollo: A1, A2, F4, A4 (sessione A) e B1, B2, B3, B4, B4c, B5 (sessione B). F4 ha sostituito A3 (n-back).
+- Protocollo: A1, A2, F4, A4, B2 (sessione A) e B1, B3, B4, B4c, B5 (sessione B). F4 ha sostituito A3 (n-back).
 - Giustificazione scientifica e metodologica di ogni scelta: [`docs/RAZIONALE.md`](docs/RAZIONALE.md). *(Non ancora caricato su GitHub.)*
 - Un solo protocollo: il modulo di ricerca sulla memoria di lavoro è stato tolto il 29/11.
 - Tempi di risposta: mediane di B5 e di B1 senza ricompensa per un indice esplorativo di velocità.

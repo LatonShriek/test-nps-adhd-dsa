@@ -117,8 +117,8 @@ describe('altri compiti del protocollo', () => {
 });
 
 describe('F4 nel protocollo (al posto di A3)', () => {
-  it('la sessione A è A1, A2, F4, A4', () => {
-    expect(SESSIONI.A).toEqual(['A1', 'A2', 'F4', 'A4']);
+  it('la sessione A è A1, A2, F4, A4 e B2', () => {
+    expect(SESSIONI.A).toEqual(['A1', 'A2', 'F4', 'A4', 'B2']);
   });
   it('versione completa: 6 prove per carico, 36 passi, metà sostituzioni divise tra i due intervalli', () => {
     for (const carico of [2, 3]) {

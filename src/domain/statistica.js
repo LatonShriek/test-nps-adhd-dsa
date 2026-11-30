@@ -99,3 +99,6 @@ export function indiciSegnale(e, t, n, r) {
     c: -0.5 * (i + a),
   };
 }
+
+// Regola generale del protocollo per gli indici di tempo. Non si applica ai go dell'SSRT.
+export const tempiAmmessi = (tempi) => tempi.filter((t) => t >= 150 && t <= 3000);

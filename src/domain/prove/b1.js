@@ -1,4 +1,4 @@
-import { coefficienteVariazione, differenza, indiciSegnale, media, mescola, quota, serie } from '../statistica.js';
+import { coefficienteVariazione, differenza, indiciSegnale, media, mescola, quota, serie, tempiAmmessi } from '../statistica.js';
 import { proveValide } from '../origine.js';
 
 export function percentile(e, t) {
@@ -23,7 +23,8 @@ export function indiciCondizione(e, t) {
   return {
     commissioni: quota(o, i.length),
     omissioni: quota(r.length - a.length, r.length),
-    cv: coefficienteVariazione(a),
+    cv: coefficienteVariazione(tempiAmmessi(a)),
+    premiati: quota(r.filter((e) => e.premio).length, r.length),
     d: indiciSegnale(a.length, r.length, o, i.length).d,
     nogo: i.length,
     blocchi: new Set(n.map((e) => e.blocco)).size,
@@ -37,7 +38,7 @@ export function rallentamentoDopoErrore(e) {
   for (let e = 1; e < t.length; e++) {
     let i = t[e - 1],
       a = t[e];
-    i.blocco === a.blocco && a.go && a.risposto && (i.corretta ? r : n).push(Number(a.rt_ms));
+    i.blocco === a.blocco && a.go && a.risposto && tempiAmmessi([Number(a.rt_ms)]).length && (i.corretta ? r : n).push(Number(a.rt_ms));
   }
   return differenza(media(n), media(r));
 }

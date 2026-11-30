@@ -1,4 +1,4 @@
-import { coefficienteVariazione, deviazioneStandard, media, mescola, quota, serie } from '../statistica.js';
+import { coefficienteVariazione, deviazioneStandard, media, mescola, quota, serie, tempiAmmessi } from '../statistica.js';
 import { numero, proveValide } from '../origine.js';
 
 export function generaProveStop(e, t, n) {
@@ -55,7 +55,7 @@ export function indiciStop(e) {
       a.length,
       r.map((e) => Number(e.ssd_ms)),
     ),
-    s = n.filter((e) => e.corretta).map((e) => Number(e.rt_ms)),
+    s = tempiAmmessi(n.filter((e) => e.corretta).map((e) => Number(e.rt_ms))),
     c = i.filter((e) => e !== null);
   return {
     ...o,

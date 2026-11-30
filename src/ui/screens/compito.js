@@ -1,3 +1,4 @@
+import { consegnaPerEta } from '../../domain/sessione/consegne.js';
 import { el, schermata, avviso, bottone } from '../dom.js';
 import { azioni, indietro, legendaOrigini, parametro, AVVISO_FASE } from '../components/comuni.js';
 import { trovaCompito } from '../../tasks/registro.js';
@@ -19,6 +20,7 @@ export function schermataCompito(app, id) {
     ),
     el('h2', {}, 'Consegna'),
     el('p', {}, c.consegna),
+    consegnaPerEta(c, 6) !== c.consegna && el('p', {}, `Fino a 8 anni: ${consegnaPerEta(c, 6)}`),
     el('h2', {}, 'Parametri e origine'),
     legendaOrigini(),
     el('ul', {}, ...c.parametri.map(parametro)),

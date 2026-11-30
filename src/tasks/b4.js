@@ -9,7 +9,7 @@ import { numero, proveValide } from '../domain/origine.js';
 import { eseguiProva, messaggioEsaminatore } from './svolgimento.js';
 import { dueTasti } from '../ui/palco.js';
 import { STIMOLI } from '../ui/stimoli.js';
-import { differenza, elencoNumeri } from '../domain/statistica.js';
+import { differenza, elencoNumeri, mescola } from '../domain/statistica.js';
 
 export const ICONA_ASCOLTO = `<g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M92 48c-8-22 22-32 24-12 1 10-10 10-10 20 0 8-12 8-12 0"/><path d="M99 36c2-8 12-5 9 2"/></g>`;
 
@@ -19,7 +19,7 @@ export const ICONA_MENO = `<g fill="#1c2430"><rect x="14" y="9" width="12" heigh
 
 export async function provaAscolto(e, t, n, r, i, a) {
   let o = e.s.config,
-    s = sequenzaSuoni(e.caso, a, t, numero(o, `irrMin`), numero(o, `irrMax`), numero(o, `base`), numero(o, `hz`));
+    s = sequenzaSuoni(e.caso, a, t, o);
   return await eseguiProva(
     e,
     n,
@@ -29,6 +29,7 @@ export async function provaAscolto(e, t, n, r, i, a) {
       contesto: a.regolare ? `regolare` : `irregolare`,
       livello: a.livello,
       segno: a.segno,
+      base_ms: a.base,
       suoni_ms: s.map((e) => e.t).join(` `),
       frequenze_hz: s.map((e) => e.hz).join(` `),
     },
@@ -89,20 +90,20 @@ export function creaCompitoAscolto(e) {
     gruppo: `protocollo`,
     nome: t ? `Quale intervallo dura di più?` : `Quale suono è più acuto? (controllo)`,
     misura: t ? `Giudizio di durata con e senza battito` : `Controllo non temporale`,
-    versione: `${t ? `b4` : `b4c`}-0.2-provvisoria`,
+    versione: `${t ? `b4` : `b4c`}-0.3-provvisoria`,
     eta: [6, 17],
     risposta: `tempo`,
     consegna: t
-      ? `Sentirai cinque bip, poi altri tre che segnano due pause. La seconda pausa è più lunga o più corta della prima? Tocca «Più lungo» o «Più corto».`
-      : `Sentirai cinque bip, poi altri due. Il secondo è più acuto o più grave del primo? Tocca «Più acuto» o «Più grave».`,
+      ? `Sentirai una fila di bip separati da pause. Ascolta fino alla fine: l’ultima pausa è più lunga o più corta di quella appena prima? Tocca «Più lungo» o «Più corto».`
+      : `Sentirai una fila di bip. Ascolta fino alla fine: l’ultimo bip è più acuto o più grave di quelli prima? Tocca «Più acuto» o «Più grave».`,
     campi: () => [
       ...CAMPI_AUDIO,
       t
         ? {
             id: `livelli`,
             nome: `Differenze δ (%)`,
-            valore: `8, 16, 24`,
-            origine: [`PDF`],
+            valore: `15, 30, 45`,
+            origine: [`L`, `C`],
           }
         : {
             id: `livelli`,
@@ -119,63 +120,23 @@ export function creaCompitoAscolto(e) {
     ],
     parametri: t
       ? [
-          {
-            nome: `Contesto`,
-            valore: `5 bip di 30 ms a 1000 Hz; regolare 500 ms o irregolare 350–650 ms (uniforme, estratto a ogni intervallo)`,
-            origine: [`PDF`, `C`],
-          },
-          {
-            nome: `Pausa tra contesto e confronto`,
-            valore: `segue la regola del contesto`,
-            origine: [`C`],
-            nota: `il PDF dice solo «subito dopo»`,
-          },
-          {
-            nome: `Misura degli intervalli`,
-            valore: `da attacco ad attacco; rampe di 5 ms; orologio Web Audio`,
-            origine: [`PDF`, `C`],
-          },
-          {
-            nome: `Confronto`,
-            valore: `primo 500 ms; secondo ±8, 16, 24%; metà in più e metà in meno`,
-            origine: [`PDF`, `C`],
-          },
-          {
-            nome: `Prove`,
-            valore: `60 (2×3×10) in ordine casuale; pratica 6, o 10 a 6–8 anni`,
-            origine: [`PDF`],
-          },
-          {
-            nome: `6–8 anni`,
-            valore: `il PDF chiede δ più grandi ma non li indica: restano 8, 16, 24 finché non sono fissati`,
-            origine: [`PDF`],
-          },
+          { nome: `Struttura`, valore: `una sola fila di 8–11 bip; si confronta l’ultima pausa con la penultima`, origine: [`L`], nota: `Teki et al., 2011, adulti; il PDF prevedeva 5 bip di contesto e due intervalli separati, il primo sempre di 500 ms` },
+          { nome: `Ritmo di base`, valore: `440, 470, 500, 530 o 560 ms, bilanciato: così non si può imparare un valore fisso`, origine: [`L`] },
+          { nome: `Contesto`, valore: `regolare: pause uguali alla base; irregolare: ogni pausa entro ±15% della base (uniforme)`, origine: [`L`, `C`], nota: `nell’originale lo scarto di circa ±15% è medio` },
+          { nome: `Differenze`, valore: `15, 30, 45% della penultima pausa, uguali nei due contesti per poterli confrontare`, origine: [`L`, `C`], nota: `Teki usa 15% (regolare) e 30% (irregolare) negli adulti; 45% è aggiunto per i bambini, senza fonte. Da calibrare` },
+          { nome: `Blocchi`, valore: `contesti in due blocchi, ordine estratto, differenza tra blocchi non annunciata`, origine: [`L`, `C`] },
+          { nome: `Bip`, valore: `30 ms, 1000 Hz, rampe di 5 ms, orologio Web Audio; Teki usa clic di 0,5 ms`, origine: [`PDF`, `C`] },
+          { nome: `Prove`, valore: `60 (2×3×10); pratica 6, o 10 a 6–8 anni, con riscontro`, origine: [`PDF`] },
         ]
       : [
-          {
-            nome: `Struttura`,
-            valore: `stesso contesto irregolare e tasti di B4; due suoni a 500 ms`,
-            origine: [`PDF`, `D10`, `C`],
-          },
-          {
-            nome: `Prove`,
-            valore: `30 (3 livelli × 10), metà più acute (PDF: 24)`,
-            origine: [`D10`],
-          },
-          {
-            nome: `Livelli di altezza`,
-            valore: `25, 50, 100 centesimi: SEGNAPOSTO senza fonte, da calibrare per circa 75% corrette nei controlli`,
-            origine: [`C`],
-          },
-          {
-            nome: `Bip di 30 ms`,
-            valore: `uguali a B4; la discriminabilità dell’altezza va provata`,
-            origine: [`PDF`, `C`],
-          },
+          { nome: `Struttura`, valore: `stessa fila irregolare di B4; cambia solo l’altezza dell’ultimo bip`, origine: [`PDF`, `C`] },
+          { nome: `Prove`, valore: `30 (3 livelli × 10), metà più acute (PDF: 24)`, origine: [`D10`] },
+          { nome: `Livelli di altezza`, valore: `25, 50, 100 centesimi: SEGNAPOSTO senza fonte, da calibrare per circa 75% corrette nei controlli`, origine: [`C`] },
+          { nome: `Bip di 30 ms`, valore: `uguali a B4; la discriminabilità dell’altezza va provata`, origine: [`PDF`, `C`] },
         ],
     mancante: t
       ? [
-          `Livelli δ per 6–8 anni.`,
+          `Differenze 15, 30, 45% non calibrate: verificare pavimento e soffitto per fascia d’età.`,
           `Verifica con registrazione dell’uscita in cuffia.`,
           `Volume e modello di cuffie da fissare.`,
         ]
@@ -192,12 +153,15 @@ export function creaCompitoAscolto(e) {
         s = generaProveDurata(n.caso, a, [Math.max(...i)], Math.ceil(o / a.length)).slice(0, o);
       for (let [t, r] of s.entries()) await provaAscolto(n, e, `pratica`, !0, t, r);
       await messaggioEsaminatore(n, `Ora la prova`, `Da adesso non verrà detto se la risposta è giusta.`, `Inizia`);
-      let c = generaProveDurata(n.caso, a, i, numero(r, `perCella`));
-      for (let [t, r] of c.entries())
-        (t &&
-          t % 30 == 0 &&
-          (await messaggioEsaminatore(n, `Piccola pausa`, `Quando sei pronto, continuiamo.`, `Continua`)),
-          await provaAscolto(n, e, `prova`, !1, t, r));
+      const contesti = mescola(n.caso, [...a]);
+      n.s.extra.ordine_blocchi = contesti.map((x) => (x ? `regolare` : `irregolare`)).join(` `);
+      let fatte = 0;
+      for (const [b, regolare] of contesti.entries())
+        for (const prova of generaProveDurata(n.caso, [regolare], i, numero(r, `perCella`))) {
+          if (fatte && fatte % 15 == 0)
+            await messaggioEsaminatore(n, `Piccola pausa`, `Quando sei pronto, continuiamo.`, `Continua`);
+          await provaAscolto(n, e, `blocco-${b + 1}`, !1, fatte++, prova);
+        }
     },
     esiti(e) {
       let n = elencoNumeri(e.config, `livelli`),
@@ -205,10 +169,6 @@ export function creaCompitoAscolto(e) {
         i = accuratezza(e, (e) => e.livello === Math.max(...n)),
         a = accuratezza(e, (e) => e.livello === Math.min(...n));
       (i !== null && i <= 0.55 && r.push(`al livello massimo non oltre il 55%: possibile mancata comprensione`),
-        t &&
-          e.etaAnni <= 8 &&
-          String(e.config.livelli).replace(/\s/g, ``) === `8,16,24` &&
-          r.push(`6–8 anni con i δ standard: i livelli maggiori previsti non sono ancora fissati`),
         proveValide(e).some((e) => Number(e.tocchi_precoci) > 0) && r.push(`tocchi prima della fine dei suoni`));
       let o = accuratezza(e, (e) => e.contesto === `regolare`),
         s = accuratezzaIrregolare(e);

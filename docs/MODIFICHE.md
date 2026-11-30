@@ -1,5 +1,25 @@
 # Registro delle modifiche (tracciabilità per la tesi)
 
+## 30/11/2026, notte – Compiti riallineati a fonti e abstract della tesi
+**Richiesta dell’autore:** applicare le proposte e adattare i compiti allo scopo, alla letteratura e all’abstract (10 compiti, 6–17 anni, due sessioni di 35–40 minuti, punteggi già in cartella). I valori nuovi **non sono validati**; dati di versioni diverse non vanno uniti.
+
+| Compito | Versione | Modifica | Sostegno |
+|---|---|---|---|
+| B4 | `b4-0.3` | Una sola fila di 8–11 bip; ultima pausa contro penultima; base 440/470/500/530/560 ms; irregolare ±15%; due blocchi; differenze 15/30/45% | Teki et al., 2011 (18 adulti, clic di 0,5 ms; 15% regolare, 30% irregolare). Uguali differenze nei due contesti, 45% e uso nei bambini: scelte di progetto |
+| B4c | `b4c-0.3` | Stessa fila irregolare; cambia l’altezza dell’ultimo bip; livelli 25/50/100 invariati (segnaposto) | Scelta di progetto |
+| B5 | `b5-0.4` | Risposta semplice; attese 1/2/3 s; 120 prove; tono 1500 Hz 50 ms; intervallo 2 s; validi 200–2000 ms; nuovo indice: effetto sequenziale all’attesa corta; tutto esplorativo | Vallesi et al., 2016 (6–15 anni, computer). Tocco, freccia disegnata, crocetta, pratica e riscontro: adattamenti |
+| B2 | `b2-0.4` | 1 gettone/2 s contro 2 gettoni/30 s; condizioni «accorcia» e «durata uguale», 10 scelte ciascuna; 6–17 anni; sessione A; tolta l’area sotto la curva | Marco et al., 2009 (riassunto: 6–17 anni, 2 s/1 punto, 30 s/2 punti, due condizioni). Numero di scelte, gettoni, ordine e testi: scelte di progetto. Sostituisce la decisione del 28/11 |
+| A4 | `a4-0.3` | Media, DS e CV dei go: solo 150–3000 ms. SSRT invariato | Protocollo; guida di consenso 2019 |
+| B1 | `b1-0.4` | CV, velocità e rallentamento: solo 150–3000 ms; nuovo indice «go premiati» | Protocollo; scelta di progetto |
+
+**Procedure e dati:** consegne semplificate fino a 8 anni (A4, B1–B5; A1, A2, F4 lette dall’esaminatore, senza variante); farmaco di oggi, ora e stanchezza a ogni prova (obbligatorio il farmaco in fase studio); punteggi Wechsler, BIA e NEPSY-II dalla cartella (mesi trascorsi, mai date), codici DSA e scrittura; «Contrasti» usa solo la versione attuale ed elenca le segnalazioni.
+
+**Non cambiati:** A1, A2, F4 (A3 non ripristinato: l’abstract prevede 10 compiti), B3.
+
+**Aperto:** durata. Stima dai parametri e da tempi di risposta ipotizzati, senza istruzioni né pause: B1 9, B3 9, B4 8, B4c 4, B5 10 minuti = circa 40 minuti per la sessione B. Il limite di 35–40 minuti dell’abstract probabilmente non è rispettato: misurarlo in fase 0.
+
+**Controlli:** 66 test e compilazione superati; A4, B1, B2, B4, B4c, B5 eseguiti in versione accorciata fino ai risultati in un browser senza schermo, con risposte casuali (corretto un errore audio di B5). Non provati audio reale, tempi, tocco, tablet o bambini.
+
 ## 29/11/2026, sera – Protocollo unico e indice di velocità
 **Decisioni dell’autore:** togliere F1A, F1B, F1C, F2, F3 e F4 verbale (sostituisce la decisione del 28/11 di tenerli in un modulo di ricerca); aggiungere l’indice esplorativo di velocità; B5 senza etichetta di circuito.
 

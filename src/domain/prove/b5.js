@@ -45,6 +45,11 @@ export function indiciPreparazione(e) {
       r((e) => e.precedente_ms === s),
       r((e) => e.precedente_ms === o),
     ),
+    // Vallesi et al., 2016: nell'ADHD la dipendenza dall'attesa precedente è più marcata alle attese brevi.
+    sequenzialeCorta: differenza(
+      r((e) => e.attesa_ms === o && e.precedente_ms === s),
+      r((e) => e.attesa_ms === o && e.precedente_ms === o),
+    ),
     anticipazioni: i(`anticipazione`),
     omissioni: i(`omissione`),
     errori: i(`errore di scelta`),
