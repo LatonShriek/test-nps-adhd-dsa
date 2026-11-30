@@ -43,12 +43,14 @@ export const DATI_SEDUTA = [
   { id: 'stanchezza', nome: 'Stanchezza riferita prima della prova (1–5)', opzioni: [['', 'non rilevata'], ...['1', '2', '3', '4', '5'].map((v) => [v, v])] },
 ];
 
-export function controllaDatiSeduta({ farmacoOggi = '', farmacoOra = '' }, richiesti = false) {
-  const errori = [];
-  if (richiesti && !farmacoOggi) errori.push('Indicare se il farmaco è stato assunto oggi.');
-  if (farmacoOra && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(farmacoOra)) errori.push('Ora del farmaco: formato hh:mm.');
-  if (farmacoOggi === 'si' && richiesti && !farmacoOra) errori.push('Indicare l’ora di assunzione.');
-  return errori;
+// Si controlla solo il formato: i dati mancanti non impediscono la prova.
+export function controllaDatiSeduta({ farmacoOra = '' }) {
+  return farmacoOra && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(farmacoOra) ? ['Ora del farmaco: formato hh:mm.'] : [];
+}
+
+export function datiSedutaMancanti({ farmacoOggi = '', farmacoOra = '' }) {
+  if (!farmacoOggi) return ['farmaco di oggi non rilevato'];
+  return farmacoOggi === 'si' && !farmacoOra ? ['ora di assunzione del farmaco non rilevata'] : [];
 }
 
 export const codiceValido = (c) => /^[A-Za-z0-9_-]{2,20}$/.test(c);

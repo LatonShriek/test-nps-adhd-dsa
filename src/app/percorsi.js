@@ -5,6 +5,7 @@ import { schermataPreparazione } from '../ui/screens/preparazione.js';
 import { schermataRisultati } from '../ui/screens/risultati.js';
 import { schermataPartecipanti } from '../ui/screens/partecipanti.js';
 import { schermataDati } from '../ui/screens/dati.js';
+import { schermataLibere, schermataLibera } from '../ui/screens/libera.js';
 import { schermataCalibrazione } from '../ui/screens/calibrazione.js';
 import { schermataOrdine, schermataContrasti } from '../ui/screens/protocollo.js';
 
@@ -13,6 +14,8 @@ export const SCHERMATE = {
   elenco: schermataElenco,
   compito: schermataCompito,
   preparazione: schermataPreparazione,
+  libere: schermataLibere,
+  libera: schermataLibera,
   risultati: schermataRisultati,
   partecipanti: schermataPartecipanti,
   dati: schermataDati,

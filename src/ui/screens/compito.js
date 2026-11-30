@@ -15,7 +15,8 @@ export function schermataCompito(app, id) {
     id === 'a1' && !mancanti.length &&
       avviso('Voci PROVVISORIE create con sintesi vocale: ascoltarle in cuffia. Da sostituire prima della raccolta (vedi docs/AUDIO.md).'),
     azioni(
-      !mancanti.length && bottone('Prepara una prova', () => app.vai('preparazione', id)),
+      !mancanti.length && bottone('Prova con un partecipante', () => app.vai('preparazione', id)),
+      !mancanti.length && bottone('Prova libera', () => app.vai('libera', id), 'secondario'),
       indietro(app),
     ),
     el('h2', {}, 'Consegna'),

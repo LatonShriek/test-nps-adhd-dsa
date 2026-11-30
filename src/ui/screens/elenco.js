@@ -31,6 +31,7 @@ export function schermataElenco(app, gruppo) {
     titolo,
     avviso(AVVISO_FASE),
     el('p', {}, testo),
+    app.ultimoCodice && el('p', {}, `Partecipante già selezionato: ${app.ultimoCodice}. Si può cambiare prima di avviare.`),
     azioni(
       bottone('Ordine di sessioni e compiti', () => app.vai('ordine'), 'secondario'),
       bottone('Contrasti per codice', () => app.vai('contrasti'), 'secondario'),

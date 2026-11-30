@@ -26,7 +26,16 @@ export const formattaData = (e) =>
     timeStyle: `short`,
   });
 
-export const schermata = (e, ...t) => mostra(el(`main`, {}, el(`h1`, {}, e), ...t.filter(Boolean)));
+// Barra in alto con «Indietro»: l'app dice se nella schermata attuale serve (non nella home).
+let tornaIndietro = () => null;
+export const impostaIndietroInAlto = (f) => (tornaIndietro = f);
+const barraInAlto = () => {
+  const torna = tornaIndietro();
+  return torna && el(`nav`, { class: `in-alto` }, bottone(`← Indietro`, torna, `secondario`));
+};
+
+export const schermata = (e, ...t) =>
+  mostra(el(`main`, {}, ...[barraInAlto(), el(`h1`, {}, e), ...t].filter(Boolean)));
 
 export const avviso = (e) =>
   el(

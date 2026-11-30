@@ -19,7 +19,7 @@ export async function schermataPartecipanti(app, daModificare = null) {
   const errori = el('p', { class: 'avviso', role: 'alert' });
   errori.hidden = true;
 
-  async function salva() {
+  async function salva(poiProve = false) {
     const nuovo = {
       ...p,
       codice: codice.value.trim(),
@@ -37,7 +37,8 @@ export async function schermataPartecipanti(app, daModificare = null) {
     await app.archivio.salvaPartecipante(nuovo);
     app.ultimoCodice = nuovo.codice;
     app.sincronizza();
-    app.vai('partecipanti');
+    if (poiProve) app.vai('elenco', 'protocollo');
+    else app.vai('partecipanti');
   }
   schermata(
     'Partecipanti',
@@ -46,14 +47,20 @@ export async function schermataPartecipanti(app, daModificare = null) {
     ),
     el('h2', {}, daModificare ? `Modifica ${p.codice}` : 'Nuovo partecipante'),
     el('div', { class: 'modulo' }, campo('Codice', codice), campo('Sesso', sesso), campo('Gruppo', gruppo)),
+    el('p', {}, 'Basta il codice. Tutto il resto è facoltativo e si può aggiungere dopo con «Modifica».'),
+    errori,
+    azioni(
+      bottone('Salva e vai alle prove', () => void salva(true)),
+      bottone('Salva', () => void salva(), 'secondario'),
+      indietro(app),
+    ),
     el(
       'details',
       daModificare ? { open: 'open' } : {},
       el('summary', {}, 'Covariate e punteggi in cartella (facoltativi qui)'),
       el('div', { class: 'modulo' }, ...comandi.map(([c, i]) => campo(c.nome, i))),
     ),
-    errori,
-    azioni(bottone('Salva partecipante', () => void salva()), indietro(app)),
+    daModificare && azioni(bottone('Salva modifiche', () => void salva(), 'secondario')),
     elenco.length &&
       tabella(
         ['Codice', 'Gruppo', ''],

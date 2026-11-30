@@ -110,3 +110,10 @@ Consegne: "in questo gioco" diventa "in questa prova". Nei materiali di memoria 
 **Non realizzato:** consegne diverse per fascia d'età. Pausa di 3 minuti, premi non monetari e blocco del tablet restano all'esaminatore.
 
 **Prima della raccolta:** ogni parametro provvisorio va confermato, e la versione dell'app va fissata e non più modificata.
+
+## 01/12/2026 – Navigazione, partecipante minimo, prove libere
+Richieste dell'autore. Stimoli, tempi e punteggi dei compiti non cambiano (versioni invariate).
+- «Indietro» in alto in tutte le schermate tranne la home e l'accesso, e nella finestra prima di «Inizia» (non registra nulla). Durante una prova con partecipante resta la pausa dell'esaminatore.
+- Partecipante: basta il codice; tasto «Salva e vai alle prove».
+- Dati di oggi (farmaco, stanchezza): facoltativi. In fase «studio» il farmaco non rilevato non blocca più la prova: resta una segnalazione. Restano richiesti età, conferma e, nello studio, calibrazione.
+- «Prove libere» (come gli esercizi liberi di TracciaN): senza partecipante, con tasto «Esci dalla prova». A differenza di una prova normale non vengono salvate né inviate; i risultati si possono scaricare alla fine.

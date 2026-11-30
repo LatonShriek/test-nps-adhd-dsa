@@ -67,6 +67,7 @@ export const Palco = class {
   abort = new Set();
   pendente = null;
   inProva = false;
+  terminata = false;
   pulisci = [];
   audio = null;
   ascolti = new Set();
@@ -122,8 +123,14 @@ export const Palco = class {
   interrompi(e) {
     this.abort.size ? [...this.abort].forEach((t) => t(e)) : (this.pendente = e);
   }
+  // Chiude le attese in corso e rifiuta le successive: usata per uscire da una prova libera.
+  termina() {
+    this.terminata = true;
+    [...this.abort].forEach((f) => f(`uscita`));
+  }
   attesa(e) {
     return new Promise((t, n) => {
+      if (this.terminata) return n(new SedutaTerminata());
       if (this.pendente) {
         let e = this.pendente;
         ((this.pendente = null), n(new ProvaInterrotta(e)));
@@ -132,7 +139,7 @@ export const Palco = class {
       let r = !1,
         i = () => {},
         a = (e) => {
-          r || ((r = !0), this.abort.delete(a), i(), n(new ProvaInterrotta(e)));
+          r || ((r = !0), this.abort.delete(a), i(), n(this.terminata ? new SedutaTerminata() : new ProvaInterrotta(e)));
         };
       (this.abort.add(a),
         (i = e((e) => {

@@ -6,6 +6,7 @@ import { leggiCalibrazione } from '../ui/calibrazione-dati.js';
 import { misuraFrequenza } from '../lib/frequenza.js';
 import { SCHERMATE } from './percorsi.js';
 import { creaNavigazione } from './navigazione.js';
+import { impostaIndietroInAlto } from '../ui/dom.js';
 
 export async function creaApplicazione({ adattatore, remoto, operatore, esci }) {
   const app = {
@@ -44,6 +45,7 @@ export async function creaApplicazione({ adattatore, remoto, operatore, esci }) 
   });
   app.vai = navigazione.vai;
   app.indietro = navigazione.indietro;
+  impostaIndietroInAlto(() => (app.schermata && app.schermata !== 'inizio' ? () => app.indietro() : null));
   app.archivio = creaArchivio(adattatore, operatore.id);
   app.sincronizzatore = creaSincronizzatore(app.archivio, remoto);
   // Le prove rimaste "in corso" (app chiusa a metà) diventano interrotte.

@@ -8,7 +8,7 @@ import { generatoreCasuale } from '../src/domain/statistica.js';
 import { contrastiPerCodice, avvisiPerCodice } from '../src/domain/sessione/contrasti.js';
 import { consegnaPerEta } from '../src/domain/sessione/consegne.js';
 import { SESSIONI } from '../src/domain/sessione/ordine.js';
-import { controllaDatiSeduta, controllaPartecipante } from '../src/domain/sessione/partecipante.js';
+import { controllaDatiSeduta, controllaPartecipante, datiSedutaMancanti } from '../src/domain/sessione/partecipante.js';
 import { COMPITI, trovaCompito } from '../src/tasks/registro.js';
 
 const caso = () => generatoreCasuale(7);
@@ -135,10 +135,12 @@ describe('consegne per età', () => {
 
 describe('dati della seduta e punteggi in cartella', () => {
   it('ora del farmaco controllata; in fase studio la risposta è richiesta', () => {
-    expect(controllaDatiSeduta({}, false)).toEqual([]);
-    expect(controllaDatiSeduta({}, true)).toHaveLength(1);
-    expect(controllaDatiSeduta({ farmacoOggi: 'si', farmacoOra: '25:00' }, true)).toHaveLength(1);
-    expect(controllaDatiSeduta({ farmacoOggi: 'si', farmacoOra: '07:30' }, true)).toEqual([]);
+    expect(controllaDatiSeduta({})).toEqual([]);
+    expect(controllaDatiSeduta({ farmacoOggi: 'si', farmacoOra: '25:00' })).toHaveLength(1);
+    expect(controllaDatiSeduta({ farmacoOggi: 'si', farmacoOra: '07:30' })).toEqual([]);
+    expect(datiSedutaMancanti({})).toHaveLength(1);
+    expect(datiSedutaMancanti({ farmacoOggi: 'si' })).toHaveLength(1);
+    expect(datiSedutaMancanti({ farmacoOggi: 'no' })).toEqual([]);
   });
   it('i campi BIA accettano testi più lunghi, gli altri no', () => {
     const lungo = 'x'.repeat(100);

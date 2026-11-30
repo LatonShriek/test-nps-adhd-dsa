@@ -1,8 +1,10 @@
 import { el } from '../dom.js';
+import { SedutaTerminata } from '../interruzioni.js';
 
 // Metodi aggiunti a Palco (vedi ../palco.js).
 export const metodiFinestre = {
   chiedi(e, t, n) {
+    if (this.terminata) return Promise.reject(new SedutaTerminata());
     return new Promise((r) => {
       let i = el(
         `div`,

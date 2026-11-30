@@ -27,7 +27,8 @@ export async function schermataInizio(app) {
           'Sessione A (A1, A2, F4, A4, B2) e sessione B (B1, B3, B4, B4c, B5).',
           bottone('Apri il protocollo', vai('elenco', 'protocollo')),
         ),
-        scheda('Partecipanti', 'Codici pseudonimi, covariate e punteggi in cartella.', bottone('Apri', vai('partecipanti'))),
+        scheda('Partecipanti', 'Basta un codice. Covariate e punteggi in cartella sono facoltativi.', bottone('Apri', vai('partecipanti'))),
+        scheda('Prove libere', 'Provare un compito senza partecipante. Nulla viene salvato.', bottone('Apri', vai('libere'))),
       ),
     el('p', {}, calibrazione ? `Schermo calibrato il ${formattaData(calibrazione.quando)}.` : ''),
     azioni(

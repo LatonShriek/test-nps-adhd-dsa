@@ -3,7 +3,7 @@ import { azioni, indietro, AVVISO_FASE } from '../components/comuni.js';
 import { trovaCompito } from '../../tasks/registro.js';
 import { controllaEta, leggiImpostazioni, nuovaSeduta } from '../../domain/sessione/preparazione.js';
 import { conduci } from '../../app/conduttore.js';
-import { DATI_SEDUTA, controllaDatiSeduta } from '../../domain/sessione/partecipante.js';
+import { DATI_SEDUTA, controllaDatiSeduta, datiSedutaMancanti } from '../../domain/sessione/partecipante.js';
 import { CONFIG } from '../../config.js';
 import { leggiCalibrazione } from '../calibrazione-dati.js';
 
@@ -13,7 +13,7 @@ const MODI = [
   ['sensore', 'Sensore con scansione (Spazio o Invio)'],
 ];
 
-function moduloImpostazioni(compito, anni) {
+export function moduloImpostazioni(compito, anni) {
   const contenitore = el('div', { class: 'modulo' });
   let definizioni = [];
   let comandi = [];
@@ -60,7 +60,7 @@ export async function schermataPreparazione(app, id) {
     const letto = impostazioni.leggi();
     const problemi = [...controllaEta(...eta, compito.eta), ...letto.errori];
     const diOggi = Object.fromEntries(datiSeduta.map(([d, c]) => [d.id, c.value.trim()]));
-    problemi.push(...controllaDatiSeduta(diOggi, CONFIG.fase === 'studio'));
+    problemi.push(...controllaDatiSeduta(diOggi));
     if (!scelta) problemi.push('Creare prima il partecipante.');
     if (!conferma.checked) problemi.push('Spuntare la conferma.');
     if (CONFIG.fase === 'studio' && !leggiCalibrazione()) problemi.push('Calibrare lo schermo.');
@@ -97,7 +97,8 @@ export async function schermataPreparazione(app, id) {
     });
     const ms = Number(scansione.value) || 1500;
     if (seduta.modoRisposta === 'sensore') seduta.extra.scansione_ms = ms;
-    conduci(app, compito, seduta, ms);
+    if (CONFIG.fase === 'studio') seduta.segnalazioni.push(...datiSedutaMancanti(diOggi));
+    if (!(await conduci(app, compito, seduta, ms))) avviaTasto.disabled = false;
   }
   const avviaTasto = bottone('Avvia', () => void avvia());
 
@@ -105,7 +106,10 @@ export async function schermataPreparazione(app, id) {
     `${compito.codice} · preparazione`,
     avviso(AVVISO_FASE),
     !partecipanti.length && avviso('Nessun partecipante: crearne uno prima.'),
-    azioni(bottone('Nuovo partecipante', () => app.vai('partecipanti'), 'secondario')),
+    azioni(
+      bottone('Nuovo partecipante', () => app.vai('partecipanti'), 'secondario'),
+      bottone('Prova libera, senza partecipante', () => app.vai('libera', id), 'secondario'),
+    ),
     el(
       'div',
       { class: 'modulo' },
@@ -115,7 +119,7 @@ export async function schermataPreparazione(app, id) {
       compito.risposta === 'libera' && campo('Modo di risposta (condizioni da validare separatamente)', modo),
       compito.risposta === 'libera' && campo('Scansione del sensore (ms)', scansione),
     ),
-    el('h2', {}, 'Dati di oggi'),
+    el('h2', {}, 'Dati di oggi (facoltativi)'),
     el('div', { class: 'modulo' }, ...datiSeduta.map(([d, c]) => campo(d.nome, c))),
     el(
       'details',

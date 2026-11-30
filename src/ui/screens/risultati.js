@@ -28,6 +28,7 @@ export function schermataRisultati(app, seduta) {
     });
     return comando;
   };
+  const libera = Boolean(seduta.extra?.libera);
   const scala = () => menu([['', '—'], ...['1', '2', '3', '4', '5'].map((v) => [v, v])]);
   const valide = seduta.prove.filter((p) => !p.pratica && !p.annullata).length;
   const controlli = [
@@ -40,6 +41,7 @@ export function schermataRisultati(app, seduta) {
   schermata(
     `Risultati · ${seduta.codice} · ${compito.codice}`,
     avviso('Solo indici grezzi. Nessuna norma e nessuna interpretazione clinica.'),
+    libera && avviso('Prova libera: non è salvata né inviata. Per conservare i risultati, scaricali ora.'),
     el(
       'p',
       {},
@@ -56,17 +58,20 @@ export function schermataRisultati(app, seduta) {
     ),
     el('h2', {}, 'Controlli'),
     el('ul', {}, ...(controlli.length ? controlli : ['nessuna segnalazione']).map((t) => el('li', {}, t))),
-    el(
-      'div',
-      { class: 'modulo' },
-      campo('Attenzione (1–5)', collega(scala(), 'attenzione')),
-      campo('Motivazione (1–5)', collega(scala(), 'motivazione')),
-    ),
-    campo('Note (senza dati identificativi)', collega(el('textarea', { rows: '3' }), 'note')),
+    !libera &&
+      el(
+        'div',
+        { class: 'modulo' },
+        campo('Attenzione (1–5)', collega(scala(), 'attenzione')),
+        campo('Motivazione (1–5)', collega(scala(), 'motivazione')),
+      ),
+    !libera && campo('Note (senza dati identificativi)', collega(el('textarea', { rows: '3' }), 'note')),
     azioni(
       bottone('Scarica indici (CSV)', scarica('indici', csvIndici), 'secondario'),
       bottone('Scarica prove (CSV)', scarica('prove', csvProve), 'secondario'),
-      bottone('Altra prova', () => app.vai('elenco', compito.gruppo)),
+      libera
+        ? bottone('Altra prova libera', () => app.vai('libere'))
+        : bottone('Altra prova', () => app.vai('elenco', compito.gruppo)),
       bottone('Torna all’inizio', () => app.vai('inizio'), 'secondario'),
       indietro(app),
     ),

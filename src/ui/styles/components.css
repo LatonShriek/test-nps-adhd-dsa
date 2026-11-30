@@ -279,3 +279,22 @@ button[aria-pressed=true] {
   flex-wrap: wrap;
   gap: 8px;
 }
+.in-alto {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--sfondo);
+  padding: 8px 0;
+}
+.esci-prova {
+  position: fixed;
+  right: 8px;
+  bottom: 4px;
+  z-index: 30;
+  min-height: 36px;
+  padding: 4px 14px;
+  font-size: .85rem;
+}
+body.prova-libera .esam {
+  visibility: hidden;
+}
