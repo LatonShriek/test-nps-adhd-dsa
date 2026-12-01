@@ -43,7 +43,7 @@ export async function avvia() {
       operatore: { id: memoria.id, nome: memoria.profilo.nome || memoria.email, ruolo: memoria.profilo.ruolo },
     });
     app.vai('inizio');
-    app.sincronizza().then(() => app.schermata === 'inizio' && app.vai('inizio'));
+    app.sincronizza();
   };
 
   // Verifica l'account sul server e aggiorna la copia usata senza rete.

@@ -135,3 +135,10 @@ Richiesta dell'autore (proposta approvata). Stimoli, tempi e punteggi non cambia
 - Il piano (con i salti successivi all'ultima prova) resta solo sul tablet: si riprende solo da lì, con lo stesso operatore. Esportazione: «Batterie del tablet (CSV)» in «Dati». Cancellando i dati del browser il piano si perde; le prove già inviate restano sul server.
 - Il numero proposto conta solo le batterie di quel tablet: nello studio va inserito il numero assegnato.
 - Batteria libera: nulla salvato o inviato; si riprende solo ad app aperta.
+
+## 01/12/2026 – Home semplificata e invio dei dati più chiaro
+Richiesta dell'autore. Stimoli, tempi, punteggi, dati salvati e permessi del server non cambiano.
+- Home: «Avvia batteria», «Compiti singoli», «Partecipanti». «Compiti singoli» riunisce «Protocollo» e «Prove libere». La batteria libera si sceglie dentro «Avvia batteria».
+- Tolte le schermate «Ordine di sessioni e compiti» (l'ordine è proposto nella batteria) e «Contrasti per codice» (numeri senza norme, dai soli dati del tablet). Gli indici per prova restano nei CSV. Definizioni che l'app calcolava, per il piano di analisi: K1 = A2, costo del riordinamento; K3 = A4, SSRT; K4 = B1, effetto ricompensa; K5 = B4 accuratezza nel contesto irregolare meno accuratezza B4c; K6 = B3, asimmetria. Regola usata: ultima prova conclusa di ogni compito, versione attuale. Tolta anche la tabella delle mediane B5 e B1 per codice (restano gli indici dei compiti).
+- «Dati e invio» in tre parti: stato dell'invio (che cosa manca e perché), prove sul tablet, file da scaricare con spiegazione. La home mostra lo stesso stato; entrambe si aggiornano dopo un invio.
+- Corretto un difetto: ciò che veniva salvato mentre un invio era in corso poteva restare «da inviare» fino all'evento successivo. Ora parte con un secondo giro.

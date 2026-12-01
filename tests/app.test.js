@@ -1,3 +1,4 @@
+import { riepilogoInvio } from '../src/domain/sessione/invio.js';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -66,6 +67,31 @@ describe('archivio e invio', () => {
     await anna.salva(seduta);
     const remoto = { invia: async () => anna.salva(seduta) };
     expect((await creaSincronizzatore(anna, remoto, () => true).sincronizza()).rimasti).toBe(1);
+  });
+  it('ciò che si salva durante un invio parte subito con un secondo giro', async () => {
+    const { anna } = prepara();
+    await anna.salva({ id: '1', codice: 'P1' });
+    const inviati = [];
+    let sincronizzatore = null;
+    const remoto = {
+      invia: async (_, r) => {
+        inviati.push(r.id);
+        if (r.id !== '1') return;
+        await anna.salva({ id: '2', codice: 'P2' });
+        sincronizzatore.sincronizza();
+      },
+    };
+    sincronizzatore = creaSincronizzatore(anna, remoto, () => true);
+    expect(await sincronizzatore.sincronizza()).toMatchObject({ inviati: 2, rimasti: 0 });
+    expect(inviati).toEqual(['1', '2']);
+  });
+  it('spiega che cosa resta da inviare e perché', () => {
+    const attesa = [['sedute', {}], ['partecipanti', {}]];
+    expect(riepilogoInvio([], { conServer: true, inLinea: true }).allerta).toBe(false);
+    expect(riepilogoInvio(attesa, { conServer: true, inLinea: false }).titolo).toBe('Da inviare: 1 prova e 1 scheda partecipante.');
+    expect(riepilogoInvio(attesa, { conServer: true, inLinea: false }).spiegazione).toContain('senza rete');
+    expect(riepilogoInvio([['sedute', { erroreInvio: 'x' }]], { conServer: true, inLinea: true }).spiegazione).toContain('non è riuscito');
+    expect(riepilogoInvio([], { conServer: false, inLinea: true }).allerta).toBe(true);
   });
   it('senza rete non invia nulla; le righe non portano lo stato locale', async () => {
     const { anna } = prepara();

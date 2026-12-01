@@ -4,7 +4,7 @@ import { COMPITI } from '../../tasks/registro.js';
 import { SESSIONI } from '../../domain/sessione/ordine.js';
 
 const TITOLI = {
-  protocollo: ['Protocollo ADHD/DSA · 6–17 anni', 'Versioni provvisorie, da collaudare: nessuna raccolta dati prima delle autorizzazioni. Due sessioni; l’ordine è nel pulsante qui sotto.'],
+  protocollo: ['Compiti singoli · 6–17 anni', 'Versioni provvisorie, da collaudare. Aprendo un compito si sceglie se provarlo con un partecipante o in prova libera.'],
 };
 const SESSIONE = { a: 'Sessione A', b: 'Sessione B' };
 
@@ -32,11 +32,6 @@ export function schermataElenco(app, gruppo) {
     avviso(AVVISO_FASE),
     el('p', {}, testo),
     app.ultimoCodice && el('p', {}, `Partecipante già selezionato: ${app.ultimoCodice}. Si può cambiare prima di avviare.`),
-    azioni(
-      bottone('Avvia batteria', () => app.vai('batteria', 'partecipante')),
-      bottone('Ordine di sessioni e compiti', () => app.vai('ordine'), 'secondario'),
-      bottone('Contrasti per codice', () => app.vai('contrasti'), 'secondario'),
-    ),
     ...corpo,
     azioni(indietro(app)),
   );

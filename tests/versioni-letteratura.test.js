@@ -5,7 +5,6 @@ import { indiciPreparazione, categoriaRisposta } from '../src/domain/prove/b5.js
 import { generaScelte, indiciAttesa, durateAttesa } from '../src/domain/prove/b2.js';
 import { indiciStop } from '../src/domain/prove/a4.js';
 import { generatoreCasuale } from '../src/domain/statistica.js';
-import { contrastiPerCodice, avvisiPerCodice } from '../src/domain/sessione/contrasti.js';
 import { consegnaPerEta } from '../src/domain/sessione/consegne.js';
 import { SESSIONI } from '../src/domain/sessione/ordine.js';
 import { controllaDatiSeduta, controllaPartecipante, datiSedutaMancanti } from '../src/domain/sessione/partecipante.js';
@@ -107,19 +106,6 @@ describe('A4: il filtro 150–3000 ms non tocca l’SSRT', () => {
     const r = indiciStop(seduta);
     expect(r.mediaGo).toBe(450);
     expect(r.tr).toBe(400);
-  });
-});
-
-describe('contrasti: versioni e avvisi', () => {
-  const s = (versioneCompito) => ({
-    codice: 'P1', test: 'b3', gruppo: 'protocollo', esito: 'conclusa', creata: '2026-11-30',
-    versioneCompito, config: {}, extra: {}, segnalazioni: ['prova di segnalazione'], prove: [],
-  });
-  it('una versione diversa da quella attuale non entra', () => {
-    expect(contrastiPerCodice([s('b3-vecchia')], trovaCompito)).toEqual([]);
-  });
-  it('le segnalazioni compaiono accanto al codice', () => {
-    expect(avvisiPerCodice([s(trovaCompito('b3').versione)], trovaCompito)[0][2]).toContain('prova di segnalazione');
   });
 });
 

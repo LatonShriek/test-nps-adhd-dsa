@@ -5,18 +5,16 @@ import { schermataPreparazione } from '../ui/screens/preparazione.js';
 import { schermataRisultati } from '../ui/screens/risultati.js';
 import { schermataPartecipanti } from '../ui/screens/partecipanti.js';
 import { schermataDati } from '../ui/screens/dati.js';
-import { schermataLibere, schermataLibera } from '../ui/screens/libera.js';
+import { schermataLibera } from '../ui/screens/libera.js';
 import { schermataBatteria } from '../ui/screens/batteria.js';
 import { schermataPercorso } from '../ui/screens/percorso.js';
 import { schermataCalibrazione } from '../ui/screens/calibrazione.js';
-import { schermataOrdine, schermataContrasti } from '../ui/screens/protocollo.js';
 
 export const SCHERMATE = {
   inizio: schermataInizio,
   elenco: schermataElenco,
   compito: schermataCompito,
   preparazione: schermataPreparazione,
-  libere: schermataLibere,
   libera: schermataLibera,
   batteria: schermataBatteria,
   percorso: schermataPercorso,
@@ -24,6 +22,4 @@ export const SCHERMATE = {
   partecipanti: schermataPartecipanti,
   dati: schermataDati,
   calibrazione: schermataCalibrazione,
-  ordine: schermataOrdine,
-  contrasti: schermataContrasti,
 };

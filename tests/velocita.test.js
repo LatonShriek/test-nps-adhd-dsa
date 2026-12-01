@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { velocitaB1, velocitaB5 } from '../src/domain/prove/velocita.js';
-import { velocitaPerCodice } from '../src/domain/sessione/contrasti.js';
-import { trovaCompito } from '../src/tasks/registro.js';
 
 describe('indice esplorativo di velocità', () => {
   it('B1: solo go con risposta, senza ricompensa, senza pratica né annullate', () => {
@@ -22,13 +20,5 @@ describe('indice esplorativo di velocità', () => {
     ];
     expect(velocitaB5({ prove })).toBe(325);
     expect(velocitaB5({ prove: [] })).toBeNull();
-  });
-  it('per codice: le due mediane restano separate e mancano se manca la prova', () => {
-    const seduta = {
-      codice: 'P1', test: 'b5', gruppo: 'protocollo', esito: 'conclusa', creata: '2026-11-29',
-      config: { attese: '1000, 2000, 3000' }, extra: {}, versioneCompito: trovaCompito('b5').versione,
-      prove: [{ categoria: 'corretta', rt_ms: 320, attesa_ms: 600, precedente_ms: null }],
-    };
-    expect(velocitaPerCodice([seduta], trovaCompito)).toEqual([['P1', 320, null]]);
   });
 });

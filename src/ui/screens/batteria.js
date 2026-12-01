@@ -11,8 +11,8 @@ export const nomeCompito = (codice) => `${codice} · ${COMPITI.find((c) => c.cod
 export const nomeSessione = (s) => SCELTE_BATTERIA.find(([v]) => v === s)?.[1] ?? s;
 export const archivioBatterie = (app, libera) => (libera ? app.batterieLibere : app.batterie);
 
-export async function schermataBatteria(app, modo = 'partecipante') {
-  const libera = modo === 'libera';
+export async function schermataBatteria(app) {
+  const libera = app.modoBatteria === 'libera';
   const batterie = archivioBatterie(app, libera);
   const partecipanti = libera ? [] : await app.archivio.partecipanti();
   const sedute = libera ? [] : await app.archivio.tutti();
@@ -22,6 +22,12 @@ export async function schermataBatteria(app, modo = 'partecipante') {
   const codice = el('select', {}, ...partecipanti.map((p) => el('option', { value: p.codice }, p.codice)));
   codice.value = app.ultimoCodice ?? partecipanti[0]?.codice ?? '';
   const sessione = menu(SCELTE_BATTERIA);
+  const modo = menu([['partecipante', 'Con un partecipante'], ['libera', 'Prova libera, senza salvare']]);
+  modo.value = libera ? 'libera' : 'partecipante';
+  modo.addEventListener('change', () => {
+    app.modoBatteria = modo.value;
+    app.vai('batteria');
+  });
   // Stesso numero già usato per questo partecipante, altrimenti il successivo su questo tablet.
   const numeroPer = (c) => {
     const tutte = batterie.tutte();
@@ -98,7 +104,8 @@ export async function schermataBatteria(app, modo = 'partecipante') {
 
   ricalcola();
   schermata(
-    libera ? 'Batteria libera' : 'Avvia batteria',
+    'Avvia batteria',
+    el('div', { class: 'modulo' }, campo('Come', modo)),
     avviso(libera ? 'Senza partecipante: nulla viene salvato o inviato. Si può riprendere solo finché l’app resta aperta.' : AVVISO_FASE),
     aperte.length && el('h2', {}, 'Batterie da riprendere'),
     ...aperte.map((b) =>

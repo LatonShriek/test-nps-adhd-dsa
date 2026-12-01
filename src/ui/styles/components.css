@@ -301,3 +301,20 @@ button[aria-pressed=true] {
   min-width: 48px;
   margin-left: 6px;
 }
+.elenco-file {
+  list-style: none;
+  padding: 0;
+}
+.elenco-file li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+.elenco-file button {
+  min-width: min(260px, 100%);
+}
+.elenco-file span {
+  flex: 1 1 260px;
+}

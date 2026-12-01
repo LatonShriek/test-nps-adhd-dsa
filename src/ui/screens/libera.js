@@ -1,7 +1,7 @@
-// Prove libere: un compito alla volta senza partecipante. Nulla viene salvato o inviato.
+// Prova libera di un compito, senza partecipante. Nulla viene salvato o inviato.
 import { el, schermata, avviso, bottone, campo } from '../dom.js';
-import { scheda, azioni, indietro } from '../components/comuni.js';
-import { COMPITI, trovaCompito } from '../../tasks/registro.js';
+import { azioni, indietro } from '../components/comuni.js';
+import { trovaCompito } from '../../tasks/registro.js';
 import { cifreMancanti } from '../../tasks/a1.js';
 import { controllaEta, nuovaSeduta } from '../../domain/sessione/preparazione.js';
 import { conduci } from '../../app/conduttore.js';
@@ -10,20 +10,6 @@ import { moduloImpostazioni } from './preparazione.js';
 
 export const CODICE_LIBERO = 'PROVA-LIBERA';
 const NOTA = 'Prova libera: senza partecipante. Nulla viene salvato sul tablet o inviato al server.';
-
-export function schermataLibere(app) {
-  schermata(
-    'Prove libere',
-    avviso(NOTA),
-    azioni(bottone('Batteria libera (più compiti di seguito)', () => app.vai('batteria', 'libera'))),
-    el(
-      'div',
-      { class: 'griglia' },
-      ...COMPITI.map((c) => scheda(`${c.codice} · ${c.nome}`, c.misura, bottone('Prova', () => app.vai('libera', c.id)))),
-    ),
-    azioni(indietro(app)),
-  );
-}
 
 export function schermataLibera(app, id) {
   const compito = trovaCompito(id);

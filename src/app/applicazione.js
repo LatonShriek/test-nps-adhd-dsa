@@ -19,6 +19,8 @@ export async function creaApplicazione({ adattatore, remoto, operatore, esci }) 
     pxPerMm: () => leggiCalibrazione()?.pxPerMm ?? null,
     async sincronizza() {
       app.ultimoInvio = await app.sincronizzatore.sincronizza();
+      // Le schermate che mostrano lo stato dell'invio si aggiornano.
+      if (!app.occupato && (app.schermata === 'inizio' || app.schermata === 'dati')) await app.vai(app.schermata);
       return app.ultimoInvio;
     },
     async dispositivo() {
