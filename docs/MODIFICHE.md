@@ -125,3 +125,13 @@ Richiesta dell'autore. Stimoli, tempi e punteggi non cambiano.
 - «Esci e torna indietro» riporta alla schermata di partenza. Con partecipante quanto registrato resta, con esito «interrotta» (in «Dati»); non entra nei contrasti. Nelle prove libere non resta nulla.
 - Corretto di conseguenza un difetto: la vecchia pausa premuta in alcune attese fuori dalle prove poteva fermare il compito con un errore.
 - Il tasto basta un tocco: il bambino può premerlo per sbaglio (serve comunque la conferma per uscire, ma una prova in corso viene annullata). Da osservare in collaudo.
+
+## 01/12/2026 – Batteria: più compiti di seguito
+Richiesta dell'autore (proposta approvata). Stimoli, tempi e punteggi non cambiano (versioni invariate).
+- «Avvia batteria» (home e protocollo) e «Batteria libera» (Prove libere): sessione A, sessione B o solo alcuni compiti. Ordine proposto dalla rotazione del numero progressivo, modificabile prima e durante.
+- Età, dati di oggi e conferma si inseriscono una volta per incontro; sono richiesti di nuovo in un altro giorno o riaprendo l'app. Le covariate del partecipante sono copiate in ogni prova. I compiti usano le impostazioni standard per l'età.
+- Dopo ogni compito: attenzione, motivazione, note; poi Continua, Pausa, Salta (annullabile con «Rimetti») o Termina (non cancella nulla). Un compito interrotto va ripetuto o saltato.
+- Ogni prova registra nella colonna CSV `batteria`: identificativo, sessione, numero di rotazione, ordine proposto ed effettivo, posizione, saltati fino a quel momento, ripetizione dopo interruzione, giorno dell'incontro.
+- Il piano (con i salti successivi all'ultima prova) resta solo sul tablet: si riprende solo da lì, con lo stesso operatore. Esportazione: «Batterie del tablet (CSV)» in «Dati». Cancellando i dati del browser il piano si perde; le prove già inviate restano sul server.
+- Il numero proposto conta solo le batterie di quel tablet: nello studio va inserito il numero assegnato.
+- Batteria libera: nulla salvato o inviato; si riprende solo ad app aperta.

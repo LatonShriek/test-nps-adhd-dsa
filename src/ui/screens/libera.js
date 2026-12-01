@@ -15,6 +15,7 @@ export function schermataLibere(app) {
   schermata(
     'Prove libere',
     avviso(NOTA),
+    azioni(bottone('Batteria libera (più compiti di seguito)', () => app.vai('batteria', 'libera'))),
     el(
       'div',
       { class: 'griglia' },

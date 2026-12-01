@@ -22,9 +22,10 @@ export async function schermataInizio(app) {
       el(
         'div',
         { class: 'griglia' },
+        scheda('Batteria', 'Più compiti di seguito: sessione A, B o solo alcuni. Si può mettere in pausa e riprendere.', bottone('Avvia batteria', vai('batteria', 'partecipante'))),
         scheda(
           'Protocollo ADHD/DSA',
-          'Sessione A (A1, A2, F4, A4, B2) e sessione B (B1, B3, B4, B4c, B5).',
+          'Compiti uno alla volta, parametri, ordine e contrasti.',
           bottone('Apri il protocollo', vai('elenco', 'protocollo')),
         ),
         scheda('Partecipanti', 'Basta un codice. Covariate e punteggi in cartella sono facoltativi.', bottone('Apri', vai('partecipanti'))),

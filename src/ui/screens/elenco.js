@@ -33,6 +33,7 @@ export function schermataElenco(app, gruppo) {
     el('p', {}, testo),
     app.ultimoCodice && el('p', {}, `Partecipante già selezionato: ${app.ultimoCodice}. Si può cambiare prima di avviare.`),
     azioni(
+      bottone('Avvia batteria', () => app.vai('batteria', 'partecipante')),
       bottone('Ordine di sessioni e compiti', () => app.vai('ordine'), 'secondario'),
       bottone('Contrasti per codice', () => app.vai('contrasti'), 'secondario'),
     ),

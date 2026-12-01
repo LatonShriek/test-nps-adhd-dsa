@@ -69,9 +69,11 @@ export function schermataRisultati(app, seduta) {
     azioni(
       bottone('Scarica indici (CSV)', scarica('indici', csvIndici), 'secondario'),
       bottone('Scarica prove (CSV)', scarica('prove', csvProve), 'secondario'),
-      libera
-        ? bottone('Altra prova libera', () => app.vai('libere'))
-        : bottone('Altra prova', () => app.vai('elenco', compito.gruppo)),
+      seduta.extra?.batteria && app.appenaFatta?.seduta === seduta
+        ? bottone('Torna alla batteria', () => app.vai('percorso', seduta.extra.batteria.id))
+        : libera
+          ? bottone('Altra prova libera', () => app.vai('libere'))
+          : bottone('Altra prova', () => app.vai('elenco', compito.gruppo)),
       bottone('Torna all’inizio', () => app.vai('inizio'), 'secondario'),
       indietro(app),
     ),

@@ -2,6 +2,7 @@ import { el, schermata, avviso, bottone, tabella, formattaData, scaricaFile, avv
 import { azioni, indietro } from '../components/comuni.js';
 import { csvIndici, csvProve } from '../../data/export/csv.js';
 import { csvPartecipanti } from '../../data/export/partecipanti.js';
+import { csvBatterie } from '../../data/export/batterie.js';
 
 const oggi = () => new Date().toISOString().slice(0, 10);
 const csv = (nome, testo) => scaricaFile(`${nome}_${oggi()}.csv`, testo, 'text/csv');
@@ -41,12 +42,13 @@ export async function schermataDati(app) {
       bottone('Indici del tablet (CSV)', () => void csv('indici', csvIndici(sedute)), 'secondario'),
       bottone('Prove del tablet (CSV)', () => void csv('prove', csvProve(sedute)), 'secondario'),
       bottone('Partecipanti del tablet (CSV)', async () => void csv('partecipanti', csvPartecipanti(await app.archivio.partecipanti())), 'secondario'),
+      bottone('Batterie del tablet (CSV)', () => void csv('batterie', csvBatterie(app.batterie.tutte())), 'secondario'),
       bottone(
         'Copia completa del tablet (JSON)',
         async () =>
           void scaricaFile(
             `copia_${oggi()}.json`,
-            JSON.stringify({ sedute, partecipanti: await app.archivio.partecipanti() }),
+            JSON.stringify({ sedute, partecipanti: await app.archivio.partecipanti(), batterie: app.batterie.tutte() }),
             'application/json',
           ),
         'secondario',

@@ -290,3 +290,14 @@ button[aria-pressed=true] {
   position: fixed;
   z-index: 40;
 }
+.ordine-batteria li {
+  margin-bottom: 6px;
+}
+.ordine-batteria li span {
+  display: inline-block;
+  min-width: min(380px, 60%);
+}
+.ordine-batteria button {
+  min-width: 48px;
+  margin-left: 6px;
+}

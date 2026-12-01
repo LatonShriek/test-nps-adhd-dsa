@@ -27,6 +27,7 @@ export const COLONNE = [
   `operatore_id`,
   `gruppo_partecipante`,
   `covariate`,
+  `batteria`,
 ];
 
 export const valoriBase = (e) => [
@@ -48,6 +49,7 @@ export const valoriBase = (e) => [
   e.operatoreId,
   e.extra?.gruppoPartecipante ?? '',
   JSON.stringify(e.extra?.covariate ?? {}),
+  e.extra?.batteria ? JSON.stringify(e.extra.batteria) : '',
 ];
 
 export function csvIndici(e) {

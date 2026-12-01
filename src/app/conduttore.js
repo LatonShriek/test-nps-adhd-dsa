@@ -6,7 +6,8 @@ import { SedutaTerminata } from '../ui/interruzioni.js';
 import { generatoreCasuale } from '../domain/statistica.js';
 import { preparaIndietro } from './uscita.js';
 
-export async function conduci(app, compito, seduta, scansioneMs = 1500) {
+// dopo: che cosa fare alla fine al posto di mostrare i risultati (usato dalla batteria).
+export async function conduci(app, compito, seduta, scansioneMs = 1500, dopo = null) {
   const hz = Number(seduta.dispositivo.frequenzaHz) || null;
   const palco = new Palco(app.pxPerMm(), seduta.modoRisposta, scansioneMs, hz);
   if (!palco.misureReali) seduta.segnalazioni.push('misure non reali: schermo non calibrato o troppo piccolo');
@@ -79,10 +80,11 @@ export async function conduci(app, compito, seduta, scansioneMs = 1500) {
   await palco.chiedi(
     motivo ? 'La prova si è fermata' : 'Fine',
     motivo ? `Motivo: ${motivo}.` : 'La prova è terminata. Riconsegnare il tablet.',
-    ['Esaminatore: vai ai risultati'],
+    [dopo ? 'Esaminatore: continua' : 'Esaminatore: vai ai risultati'],
   );
   await chiudi();
   if (!libera) app.sincronizza();
-  app.vai('risultati', seduta);
+  if (dopo) dopo();
+  else app.vai('risultati', seduta);
   return true;
 }
