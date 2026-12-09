@@ -1,5 +1,12 @@
 # Registro delle modifiche (tracciabilità per la tesi)
 
+## 09/12/2026 – Cifre visibili all’esaminatore in A1 e prove per partecipante
+**Richieste dell’autore (dopo il collaudo di una collega):** mostrare all’esaminatore le cifre durante l’ascolto di A1; aggiungere l’elenco delle prove svolte per ogni codice.
+
+- A1 → `a1-span-0.4-provvisoria`: durante l’ascolto e la digitazione lo schermo mostra la sequenza presentata (solo per l’esaminatore: il bambino ascolta e non guarda; la risposta attesa non compare). Audio, tempi, sequenze e punteggi invariati; risposta attesa ed esito restano nascosti. Dati di 0.3 e 0.4 non cambiano nei punteggi, ma la versione è nuova perché cambia la presentazione.
+- Partecipanti: nuovo tasto «Prove svolte» per ogni codice, con data, test, esito, prove valide, stato di invio e accesso ai risultati. Nessun cambiamento ai dati.
+- Non provato su tablet vero né con bambini.
+
 ## 30/11/2026, notte – Compiti riallineati a fonti e abstract della tesi
 **Richiesta dell’autore:** applicare le proposte e adattare i compiti allo scopo, alla letteratura e all’abstract (10 compiti, 6–17 anni, due sessioni di 35–40 minuti, punteggi già in cartella). I valori nuovi **non sono validati**; dati di versioni diverse non vanno uniti.
 

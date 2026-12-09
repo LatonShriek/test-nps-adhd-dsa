@@ -2,7 +2,7 @@ import { el } from '../dom.js';
 
 // Metodi aggiunti a Palco (vedi ../palco.js).
 export const metodiTastierino = {
-  tastierino(e) {
+  tastierino(e, promemoria = ``) {
     return this.attesa((t) => {
       let n = ``,
         r = 0,
@@ -69,6 +69,8 @@ export const metodiTastierino = {
               class: `carta`,
             },
             el(`h2`, {}, e),
+            promemoria &&
+              el(`p`, { class: `promemoria-cifre` }, `Sequenza ascoltata: ${promemoria}`),
             o,
             el(
               `div`,

@@ -318,3 +318,4 @@ button[aria-pressed=true] {
 .elenco-file span {
   flex: 1 1 260px;
 }
+.promemoria-cifre{font-size:1.1rem;letter-spacing:.2em;color:#5b6773;margin:0 0 .5rem}

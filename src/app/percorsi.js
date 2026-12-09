@@ -4,6 +4,7 @@ import { schermataCompito } from '../ui/screens/compito.js';
 import { schermataPreparazione } from '../ui/screens/preparazione.js';
 import { schermataRisultati } from '../ui/screens/risultati.js';
 import { schermataPartecipanti } from '../ui/screens/partecipanti.js';
+import { schermataProvePartecipante } from '../ui/screens/prove-partecipante.js';
 import { schermataDati } from '../ui/screens/dati.js';
 import { schermataLibera } from '../ui/screens/libera.js';
 import { schermataBatteria } from '../ui/screens/batteria.js';
@@ -20,6 +21,7 @@ export const SCHERMATE = {
   percorso: schermataPercorso,
   risultati: schermataRisultati,
   partecipanti: schermataPartecipanti,
+  'prove-partecipante': schermataProvePartecipante,
   dati: schermataDati,
   calibrazione: schermataCalibrazione,
 };

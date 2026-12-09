@@ -44,7 +44,7 @@ export const compitoA1 = {
   gruppo: `protocollo`,
   nome: `Span di cifre`,
   misura: `Mantenimento e manipolazione di materiale verbale`,
-  versione: `a1-span-0.3-provvisoria`,
+  versione: `a1-span-0.4-provvisoria`,
   eta: [6, 17],
   risposta: `tempo`,
   consegna: `Per l’esaminatore: tieni tu il tablet. La regola di ogni parte compare prima di iniziarla e va letta al bambino. Dopo ogni sequenza il bambino risponde a voce e tu digiti ciò che dice.`,
@@ -121,7 +121,7 @@ export const compitoA1 = {
     },
     {
       nome: `Risposta`,
-      valore: `il bambino risponde a voce; l’esaminatore digita le cifre; sequenza attesa ed esito non compaiono durante le prove valutate`,
+      valore: `il bambino risponde a voce; l’esaminatore digita le cifre. Durante l’ascolto e la digitazione lo schermo mostra all’esaminatore la sequenza presentata (il bambino non guarda); la risposta attesa e l’esito non compaiono durante le prove valutate`,
       origine: [`U`, `C`],
     },
     {
@@ -202,13 +202,16 @@ export const compitoA1 = {
               `Esaminatore: quando il bambino è pronto, fai ascoltare.`,
               `Fai ascoltare`,
             ),
-              await n.disegna(STIMOLI.testo(100, 45, `Ascolta`, 12)),
+              await n.disegna(
+                STIMOLI.testo(100, 40, s.join(` `), 22) +
+                  STIMOLI.testo(100, 66, `Solo per l’esaminatore: il bambino ascolta e non guarda`, 5.5, `#9aa5b1`),
+              ),
               await n.suonaSerie(
                 s.map((e) => a.get(e)),
                 numero(r, `soa`),
               ),
               await n.disegna(``));
-            let o = await n.tastierino(`Esaminatore: digita ciò che dice`);
+            let o = await n.tastierino(`Esaminatore: digita ciò che dice`, s.join(` `));
             if (o.azione === `disturbo`) throw new ProvaInterrotta(`disturbo durante l’ascolto`);
             return {
               risposta: o.cifre,

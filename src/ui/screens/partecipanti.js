@@ -67,7 +67,12 @@ export async function schermataPartecipanti(app, daModificare = null) {
         elenco.map((x) => [
           x.codice,
           GRUPPI.find(([v]) => v === x.gruppo)?.[1] ?? '',
-          bottone('Modifica', () => app.vai('partecipanti', x), 'secondario'),
+          el(
+            'div',
+            { class: 'riga-azioni' },
+            bottone('Prove svolte', () => app.vai('prove-partecipante', x.codice), 'secondario'),
+            bottone('Modifica', () => app.vai('partecipanti', x), 'secondario'),
+          ),
         ]),
       ),
   );
