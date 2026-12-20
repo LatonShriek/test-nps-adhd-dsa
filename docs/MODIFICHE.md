@@ -1,5 +1,15 @@
 # Registro delle modifiche (tracciabilità per la tesi)
 
+## 20/12/2026 – B1: esporta il criterio c
+**Richiesta dell’autore:** verificare che l’app salvi i dati per singola prova e, se manca qualcosa, aggiungerlo.
+
+- Verifica: ogni compito salva già per prova tempo di risposta, risposta, condizione, blocco e ora; A4 salva anche il ritardo dello stop; il dispositivo (schermo, frequenza stimata, calibrazione) è salvato per prova. Mancava solo il criterio `c`, calcolato ma non esportato.
+- B1 → `b1-0.5-provvisoria`: nuovo indice «criterio c» per condizione (neutro, premio), calcolato con la stessa correzione di d′ (`indiciSegnale`). Stimoli, tempi e punteggi esistenti invariati; la versione è nuova perché si aggiunge un punteggio.
+- Origine: formula già presente nel codice (criterio della teoria della detezione del segnale, calcolato accanto a d′). Nessun parametro nuovo.
+- Non fatto per mancanza di parametri con fonte letta: «cuori e fiori», sonda di stima del tempo in B2, filtro.
+
+**Controlli:** vedi test in `tests/dominio.test.js`. Non provato su tablet vero.
+
 ## 09/12/2026 – Cifre visibili all’esaminatore in A1 e prove per partecipante
 **Richieste dell’autore (dopo il collaudo di una collega):** mostrare all’esaminatore le cifre durante l’ascolto di A1; aggiungere l’elenco delle prove svolte per ogni codice.
 
