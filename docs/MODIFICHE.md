@@ -1,5 +1,13 @@
 # Registro delle modifiche (tracciabilità per la tesi)
 
+## 20/12/2026 – B1 con ricompensa sociale (b1-0.6)
+**Richiesta dell’autore:** nessun premio reale; adottare il feedback sociale al posto dei gettoni.
+
+- B1 → `b1-0.6-provvisoria`: al posto del gettone compare un volto sorridente dopo la risposta che dà ricompensa (go sotto la soglia, no-go senza tocco); nella parte con ricompensa, negli altri casi compare un volto neutro; il contatore conta i volti. Suono 880 Hz, soglia, blocchi e punteggi invariati. Le condizioni restano chiamate `premio` e `neutro` nei dati, per non spezzare le versioni; nuovo extra `volti_sorridenti`.
+- Origine: Kohls e colleghi 2009 (Behav Brain Funct 5:20, doi:10.1186/1744-9081-5-20; L, letto con strumento che riassume): go/no-go in 16 ragazzi con ADHD e 16 controlli di 8–13 anni; volto sorridente dopo inibizione corretta, neutro dopo falso allarme; ricompensa sociale e monetaria migliorano entrambe l’inibizione e la sociale più nell’ADHD. Scelte di progetto (C): disegno proprio del volto, neutro anche sui go lenti e sui mancati, testi in italiano, suono e contatore mantenuti.
+- Non fatto: B2 (scelta con attesa) e B3 (apprendimento) restano con i gettoni, perché la fonte riguarda l’inibizione e non la scelta con ritardo né l’apprendimento. Non verificato: effetto di un volto in sessioni più lunghe, in 6–17 anni (la fonte è 8–13), affidabilità.
+- Test: aggiunto uno; superati. Non provato su iPad né con bambini.
+
 ## 20/12/2026 – A1 e A2 senza interruzione (a1-span-0.5, a2-0.5)
 **Richiesta dell’autore:** allungare A1 e A2, con un compromesso per avere più dati senza un tempo infinito.
 

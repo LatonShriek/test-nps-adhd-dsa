@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { STIMOLI } from '../src/ui/stimoli.js';
 import { calcolaSsrt, aggiornaRitardoStop, generaProveStop, indiciStop } from '../src/domain/prove/a4.js';
 import { SEQUENZE_A1 } from '../src/domain/prove/a1-sequenze.js';
 import { rispostaAttesaCifre } from '../src/domain/prove/a1.js';
@@ -148,5 +149,13 @@ describe('span senza interruzione (a1-0.5, a2-0.5)', () => {
   it('i dati vecchi senza il campo stop restano con interruzione', () => {
     expect(conStopSpan({})).toBe(true);
     expect(conStopSpan({ stop: 0 })).toBe(false);
+  });
+});
+
+describe('B1 con ricompensa sociale (b1-0.6)', () => {
+  it('il volto sorridente e il neutro sono disegni distinti', () => {
+    expect(STIMOLI.volto(100, 40, 20, true)).toContain('volto-sorridente');
+    expect(STIMOLI.volto(100, 40, 20, false)).toContain('volto-neutro');
+    expect(STIMOLI.volto(100, 40, 20, true)).not.toBe(STIMOLI.volto(100, 40, 20, false));
   });
 });

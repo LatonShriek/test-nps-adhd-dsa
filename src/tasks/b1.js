@@ -17,7 +17,7 @@ export const DISEGNO_GO = `<circle data-stimolo="go" cx="100" cy="40" r="20" fil
 export const DISEGNO_NOGO = `<path data-stimolo="nogo" d="M100 17L122 57H78Z" fill="#f4f6f8"/>`;
 
 export const disegnaContatore = (e) =>
-  e === null ? `` : STIMOLI.gettone(172, 10, 6) + STIMOLI.testo(188, 10.5, String(e), 9);
+  e === null ? `` : STIMOLI.volto(172, 10, 6, !0) + STIMOLI.testo(188, 10.5, String(e), 9);
 
 export async function eseguiBloccoGoNoGo(e, t, n, r, i, a, o) {
   let s = e.s.config,
@@ -54,11 +54,13 @@ export async function eseguiBloccoGoNoGo(e, t, n, r, i, a, o) {
             _ = r;
           return (
             g
-              ? (await c.disegna(disegnaContatore(o.n + 1) + STIMOLI.gettone(100, 40, 20)),
+              ? (await c.disegna(disegnaContatore(o.n + 1) + STIMOLI.volto(100, 40, 20, !0)),
                 c.tono(c.oraAudio, 880, 120, 0.2))
               : i
                 ? await c.disegna(STIMOLI.testo(100, 40, h ? `Giusto` : d ? `Dovevi toccare` : `Non dovevi toccare`))
-                : await c.disegna(e),
+                : l
+                  ? await c.disegna(disegnaContatore(o.n) + STIMOLI.volto(100, 40, 20, !1))
+                  : await c.disegna(e),
             await c.pausa(_),
             {
               risposto: m !== null,
@@ -83,7 +85,7 @@ export const compitoB1 = {
   gruppo: `protocollo`,
   nome: `Go/No-Go con e senza ricompensa`,
   misura: `Controllo dell’impulso con e senza premio`,
-  versione: `b1-0.5-provvisoria`,
+  versione: `b1-0.6-provvisoria`,
   eta: [6, 17],
   risposta: `tempo`,
   consegna: `Quando compare il cerchio, tocca il pulsante il più in fretta possibile. Quando compare il triangolo, non toccare.`,
@@ -149,8 +151,9 @@ export const compitoB1 = {
     },
     {
       nome: `Ricompensa`,
-      valore: `gettone, suono (880 Hz, 120 ms) e contatore; sui go solo sotto la soglia; sui no-go se non tocca`,
-      origine: [`PDF`, `C`],
+      valore: `ricompensa sociale: volto sorridente, suono (880 Hz, 120 ms) e contatore di volti; sui go solo sotto la soglia; sui no-go se non tocca; altrimenti volto neutro`,
+      origine: [`PDF`, `L`, `C`, `U`],
+      nota: `volto sorridente dopo la risposta corretta e neutro altrimenti come in Kohls e colleghi, 2009 (go/no-go in 16 ragazzi con ADHD di 8–13 anni e 16 controlli; lì il neutro seguiva i falsi allarmi); aggiungere il neutro anche ai go lenti e ai mancati è una scelta di progetto. Il disegno del volto è proprio. Suono e contatore sono mantenuti dalla versione con gettoni`,
     },
     {
       nome: `Soglia`,
@@ -170,7 +173,7 @@ export const compitoB1 = {
     },
   ],
   mancante: [
-    `Nessun premio reale ai bambini: i gettoni esistono solo sullo schermo (decisione dell’autore, 20/12/2026).`,
+    `Nessun premio reale ai bambini: la ricompensa è un volto sorridente sullo schermo (decisione dell’autore, 20/12/2026). Il volto sorridente è una ricompensa sociale, non un premio valorizzato; effetto da leggere con questo limite. Affidabilità e numero di prove non verificati con questa ricompensa.`,
     `Numero di prove di calibrazione: serve la simulazione prevista da D11.`,
   ],
   async esegui(e) {
@@ -209,14 +212,15 @@ export const compitoB1 = {
         e,
         `Parte ${n + 1} di 4`,
         i === `premio`
-          ? `In questa parte puoi guadagnare gettoni: rispondi in fretta al cerchio e fermati davanti al triangolo.`
-          : `In questa parte non ci sono gettoni. Rispondi al cerchio, non al triangolo.`,
+          ? `In questa parte, se rispondi bene, compare un volto sorridente: rispondi in fretta al cerchio e fermati davanti al triangolo.`
+          : `In questa parte non compaiono volti. Rispondi al cerchio, non al triangolo.`,
         `Inizia`,
       );
       let o = Math.round(numero(t, `blocchiN`) * 0.3);
       await eseguiBloccoGoNoGo(e, `blocco-${n + 1}`, i, sequenzaGoNoGo(e.caso, numero(t, `blocchiN`) - o, o), !1, a, r);
     }
     e.s.extra.gettoni = r.n;
+    e.s.extra.volti_sorridenti = r.n;
   },
   esiti(e) {
     let t = indiciCondizione(e, `neutro`),
