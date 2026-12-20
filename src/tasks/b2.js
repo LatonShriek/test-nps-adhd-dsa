@@ -92,7 +92,7 @@ export const compitoB2 = {
     { nome: 'Pratica', valore: '2 scelte obbligate: prima il piccolo, poi il grande', origine: ['L'] },
   ],
   mancante: [
-    'Premio finale: lo gestisce l’esaminatore; stabilirlo e scriverlo prima.',
+    'Nessun premio reale ai bambini: i gettoni esistono solo sullo schermo (decisione dell’autore, 20/12/2026).',
     'Durata e comprensione a 6–17 anni da collaudare.',
   ],
   async esegui(seduta) {

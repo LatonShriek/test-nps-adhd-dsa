@@ -170,7 +170,7 @@ export const compitoB1 = {
     },
   ],
   mancante: [
-    `Premio finale non monetario: lo gestisce l’esaminatore.`,
+    `Nessun premio reale ai bambini: i gettoni esistono solo sullo schermo (decisione dell’autore, 20/12/2026).`,
     `Numero di prove di calibrazione: serve la simulazione prevista da D11.`,
   ],
   async esegui(e) {

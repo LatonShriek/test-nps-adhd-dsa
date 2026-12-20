@@ -1,5 +1,18 @@
 # Registro delle modifiche (tracciabilità per la tesi)
 
+## 20/12/2026 – Cuori e fiori (nuovo compito CF); nessun premio reale
+**Richieste dell’autore:** costruire «cuori e fiori» con stimolo di 750 ms, blocchi più lunghi, ordine fisso dei blocchi; nessun premio ai bambini.
+
+- Nuovo compito CF → `cf-0.1-provvisoria`, sessione B, 6–17 anni. Tre blocchi in ordine fisso: congruente (cuore: stessa parte), incongruente (fiore: parte opposta), misto. 40 prove per blocco (misto: 20 cuori e 20 fiori; metà per lato). Figura 750 ms, prova totale 1250 ms (intervallo 500 ms). Due pulsanti, sinistra e destra.
+- Pratica: 6 prove con riscontro per congruente e incongruente, ripetute una volta se le corrette sono meno del 75%; nessuna pratica prima del misto.
+- Punteggi: per blocco quota corrette, tempo mediano delle corrette (escluse risposte sotto 200 ms), quota anticipate; costo di interferenza (incongruente − congruente) e costo del misto (misto − incongruente), su accuratezza e su tempo. Primario: quota corrette nell’incongruente.
+- Origine: Davidson et al. 2006, Neuropsychologia 44:2037-78, compito «Dots» (L, metodo letto con strumento che riassume le pagine, solo i primi 100.000 caratteri di 296.373): stimolo 750 ms da 7 anni, prova totale 1250 ms, intervallo 500 ms, 20 prove per blocco, ordine congruente-incongruente-misto, pratica con criterio 75–80%, misure percentuale corrette, tempo mediano, anticipate sotto 200 ms. Decisioni dell’autore (U): 750 ms a tutte le età, ordine fisso, sessione più lunga. Scelte di progetto (C): 40 prove per blocco (nel riferimento 20), due pulsanti a tocco, 6 prove di pratica (il numero per Dots non è indicato), definizione dei due costi, testi in italiano e disegni di cuore e fiore.
+- Non verificato: affidabilità dei punteggi con 40 prove; accuratezza a 6 anni con 750 ms (nel riferimento 2.500 ms sotto i 7 anni); durata complessiva; tocco e schermo dell’iPad.
+- Il compito si aggiunge alla sessione B: la batteria completa passa da 10 a 11 compiti (l’abstract ne prevede 10: da aggiornare). Il nucleo si somministra con «Solo alcuni compiti».
+- Premio: nessun premio reale; i gettoni di B1 e B2 esistono solo sullo schermo. Corretto il testo in «mancante» di B1 e B2; stimoli, tempi e punteggi invariati, nessuna nuova versione.
+- A1 e A2 invariati: la regola a due sequenze per lunghezza resta; i dati per posizione sono già salvati e si usano offline (accuratezza seriale).
+- Test: 85 superati, tra cui un’esecuzione completa con palco simulato (120 prove valide). Compilazione ok. Non provato su iPad né con bambini.
+
 ## 20/12/2026 – B1: esporta il criterio c
 **Richiesta dell’autore:** verificare che l’app salvi i dati per singola prova e, se manca qualcosa, aggiungerlo.
 

@@ -92,7 +92,7 @@ describe('B2: due condizioni della stessa scelta', () => {
   it('è nella batteria per 6–17 anni; dieci compiti nelle due sessioni', () => {
     expect(trovaCompito('b2').eta).toEqual([6, 17]);
     expect([...SESSIONI.A, ...SESSIONI.B].sort()).toEqual(COMPITI.map((c) => c.codice).sort());
-    expect(COMPITI).toHaveLength(10);
+    expect(COMPITI).toHaveLength(11);
   });
 });
 
