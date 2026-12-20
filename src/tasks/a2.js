@@ -11,7 +11,7 @@ import { TavolaCorsi } from '../ui/tavola-corsi.js';
 import { numero, proveValide } from '../domain/origine.js';
 import { PRATICA_A2, SEQUENZE_A2, rispostaAttesa, sequenzeUguali } from '../domain/corsi-tavola.js';
 import { SedutaTerminata } from '../ui/interruzioni.js';
-import { NOMI_PARTI_A2, corretteDaTre, partenzaSpan, prossimaProvaSpan, punteggiSpan } from '../domain/span.js';
+import { NOMI_PARTI_A2, conStopSpan, corretteDaTre, partenzaSpan, prossimaProvaSpan, punteggiSpan } from '../domain/span.js';
 import { differenza, mediana, quota } from '../domain/statistica.js';
 
 export const compitoA2 = {
@@ -20,7 +20,7 @@ export const compitoA2 = {
   gruppo: `protocollo`,
   nome: `Corsi su tablet`,
   misura: `Mantenimento e manipolazione spaziale`,
-  versione: `a2-0.4-provvisoria`,
+  versione: `a2-0.5-provvisoria`,
   eta: [6, 17],
   risposta: `tempo`,
   consegna: CONSEGNA_A2,
@@ -46,8 +46,16 @@ export const compitoA2 = {
     {
       id: `massimo`,
       nome: `Lunghezza massima`,
-      valore: 9,
-      origine: [`D6`],
+      valore: 8,
+      origine: [`L`, `C`, `U`],
+      nota: `compromesso sul tempo; vedi A1`,
+    },
+    {
+      id: `stop`,
+      nome: `Interruzione dopo errori (1 sì, 0 no)`,
+      valore: 0,
+      origine: [`L`, `U`],
+      nota: `tutte le lunghezze somministrate, come in Wells e colleghi, 2018 (cifre; per il materiale spaziale non c’è una fonte letta)`,
     },
     {
       id: `tolleranza`,
@@ -90,7 +98,7 @@ export const compitoA2 = {
     },
     {
       nome: `Regole`,
-      valore: `2 sequenze per lunghezza; stop con due errori alla stessa lunghezza; partenza 2 (6–8) o 3 (dai 9); massimo 9`,
+      valore: `2 sequenze per lunghezza, tutte le lunghezze fino a 8 senza interruzione; partenza 2 (6–8) o 3 (dai 9)`,
       origine: [`PDF`, `D6`, `U`],
     },
     {
@@ -221,7 +229,7 @@ export const compitoA2 = {
         }
         for (await n.chiedi(`Ora la prova`, `Da adesso non verrà detto se è giusto.`, [`Inizia`]); ;) {
           let n = partenzaSpan(i === `riordino`, numero(t, `partenza`)),
-            a = prossimaProvaSpan(n.partenza, numero(t, `massimo`), esitiParteA2(e.s, i), n.minimo);
+            a = prossimaProvaSpan(n.partenza, numero(t, `massimo`), esitiParteA2(e.s, i), n.minimo, conStopSpan(t));
           if (!a) break;
           await r(i, !1, a.indice, SEQUENZE_A2[i][String(a.lunghezza)][a.indice]);
         }
@@ -237,7 +245,7 @@ export const compitoA2 = {
         let i = esitiParteA2(e, r),
           a = proveValide(e).filter((e) => e.condizione === r),
           o = partenzaSpan(r === `riordino`, t);
-        (!i.length || prossimaProvaSpan(o.partenza, numero(e.config, `massimo`), i, o.minimo)) &&
+        (!i.length || prossimaProvaSpan(o.partenza, numero(e.config, `massimo`), i, o.minimo, conStopSpan(e.config))) &&
           n.push(`condizione non completata: ${r}`);
         let s = 0,
           c = 0;

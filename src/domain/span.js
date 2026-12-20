@@ -1,4 +1,6 @@
-export function prossimaProvaSpan(e, t, n, r = 2) {
+export const conStopSpan = (cfg) => Number(cfg.stop) !== 0;
+
+export function prossimaProvaSpan(e, t, n, r = 2, stop = true) {
   let i = (e) => n.filter((t) => t.lunghezza === e);
   for (let n = e; n <= t; n++) {
     if (i(n).length < 2)
@@ -6,7 +8,7 @@ export function prossimaProvaSpan(e, t, n, r = 2) {
         lunghezza: n,
         indice: i(n).length,
       };
-    if (!i(n).some((e) => e.corretta))
+    if (stop && !i(n).some((e) => e.corretta))
       return n === 3 && e === 3 && r < 3 && i(2).length < 2
         ? {
             lunghezza: 2,

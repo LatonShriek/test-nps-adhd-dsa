@@ -3,7 +3,7 @@ import { calcolaSsrt, aggiornaRitardoStop, generaProveStop, indiciStop } from '.
 import { SEQUENZE_A1 } from '../src/domain/prove/a1-sequenze.js';
 import { rispostaAttesaCifre } from '../src/domain/prove/a1.js';
 import { SEQUENZE_A2, PRATICA_A2, rispostaAttesa, sequenzeUguali, TAVOLA, POSIZIONI_BLOCCHI } from '../src/domain/corsi-tavola.js';
-import { prossimaProvaSpan, punteggiSpan, corretteDaTre } from '../src/domain/span.js';
+import { prossimaProvaSpan, punteggiSpan, corretteDaTre, conStopSpan } from '../src/domain/span.js';
 import { generatoreCasuale, indiciSegnale } from '../src/domain/statistica.js';
 import { sequenzaGoNoGo, ordineBlocchi, percentile } from '../src/domain/prove/b1.js';
 import { bloccoApprendimento } from '../src/domain/prove/b3.js';
@@ -134,5 +134,19 @@ describe('F4 nel protocollo (al posto di A3)', () => {
       // in ogni istante due disegni non occupano la stessa casella
       for (const p of prove) expect(new Set(p.finali).size).toBe(carico);
     }
+  });
+});
+
+describe('span senza interruzione (a1-0.5, a2-0.5)', () => {
+  it('con stop disattivato somministra tutte le lunghezze anche dopo due errori', () => {
+    const errori = [{ lunghezza: 3, corretta: false }, { lunghezza: 3, corretta: false }];
+    expect(prossimaProvaSpan(3, 8, errori, 3, false)).toEqual({ lunghezza: 4, indice: 0 });
+    const tutte = [];
+    for (let l = 3; l <= 8; l++) tutte.push({ lunghezza: l, corretta: false }, { lunghezza: l, corretta: false });
+    expect(prossimaProvaSpan(3, 8, tutte, 3, false)).toBeNull();
+  });
+  it('i dati vecchi senza il campo stop restano con interruzione', () => {
+    expect(conStopSpan({})).toBe(true);
+    expect(conStopSpan({ stop: 0 })).toBe(false);
   });
 });

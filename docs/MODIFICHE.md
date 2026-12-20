@@ -1,5 +1,13 @@
 # Registro delle modifiche (tracciabilità per la tesi)
 
+## 20/12/2026 – A1 e A2 senza interruzione (a1-span-0.5, a2-0.5)
+**Richiesta dell’autore:** allungare A1 e A2, con un compromesso per avere più dati senza un tempo infinito.
+
+- A1 → `a1-span-0.5-provvisoria`, A2 → `a2-0.5-provvisoria`: nuovo parametro `stop` (0): nessuna interruzione dopo due errori, si somministrano due sequenze per ogni lunghezza dalla partenza (2 a 6–8 anni, 3 dai 9; crescente e riordino da 3) fino al massimo, che passa da 9 a 8. Dati delle versioni 0.4 (senza campo `stop`) restano con interruzione.
+- Origine: Wells et al. 2018 (34 bambini con ADHD di 8–13 anni): ignorata la regola di interruzione e somministrate tutte le prove (cifre in avanti 2–9, indietro 2–8, due prove per lunghezza); conteggio di ogni cifra in posizione corretta; α = 0,85 in avanti e 0,73 indietro; la validità di costrutto migliora solo con prove lunghe e conteggio per posizione insieme (L, letto). Limite 8 e valori di partenza: scelta di compromesso (C, U).
+- Non verificato: per A2 (materiale spaziale) non c’è una fonte letta sul numero di sequenze; effetto di frustrazione nei bambini di 6 anni con sequenze oltre la loro capacità; durata complessiva (stima: A1 circa 40 sequenze, da misurare).
+- Test: aggiunti due; 87 superati. Nessuna prova su iPad né con bambini.
+
 ## 20/12/2026 – Cuori e fiori (nuovo compito CF); nessun premio reale
 **Richieste dell’autore:** costruire «cuori e fiori» con stimolo di 750 ms, blocchi più lunghi, ordine fisso dei blocchi; nessun premio ai bambini.
 
