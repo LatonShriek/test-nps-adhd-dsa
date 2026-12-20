@@ -88,6 +88,8 @@ describe('altri compiti del protocollo', () => {
   it('d′ cresce con la discriminazione ed è nullo a prestazione pari', () => {
     expect(indiciSegnale(5, 10, 5, 10).d).toBeCloseTo(0, 6);
     expect(indiciSegnale(9, 10, 1, 10).d).toBeGreaterThan(2);
+    expect(indiciSegnale(5, 10, 5, 10).c).toBeCloseTo(0, 6);
+    expect(indiciSegnale(9, 10, 9, 10).c).toBeLessThan(0);
   });
   it('B1: 35 go e 15 no-go, blocchi ABBA o BAAB, percentile interpolato', () => {
     expect(sequenzaGoNoGo(caso(), 35, 15).filter(Boolean)).toHaveLength(35);

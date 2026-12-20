@@ -26,6 +26,7 @@ export function indiciCondizione(e, t) {
     cv: coefficienteVariazione(tempiAmmessi(a)),
     premiati: quota(r.filter((e) => e.premio).length, r.length),
     d: indiciSegnale(a.length, r.length, o, i.length).d,
+    c: indiciSegnale(a.length, r.length, o, i.length).c,
     nogo: i.length,
     blocchi: new Set(n.map((e) => e.blocco)).size,
   };
