@@ -4,7 +4,7 @@ import { calcolaSsrt, aggiornaRitardoStop, generaProveStop, indiciStop } from '.
 import { SEQUENZE_A1 } from '../src/domain/prove/a1-sequenze.js';
 import { rispostaAttesaCifre } from '../src/domain/prove/a1.js';
 import { SEQUENZE_A2, PRATICA_A2, rispostaAttesa, sequenzeUguali, TAVOLA, POSIZIONI_BLOCCHI } from '../src/domain/corsi-tavola.js';
-import { prossimaProvaSpan, punteggiSpan, corretteDaTre, conStopSpan } from '../src/domain/span.js';
+import { prossimaProvaSpan, punteggiSpan, corretteDaTre, conStopSpan, massimoParteSpan } from '../src/domain/span.js';
 import { generatoreCasuale, indiciSegnale } from '../src/domain/statistica.js';
 import { sequenzaGoNoGo, ordineBlocchi, percentile } from '../src/domain/prove/b1.js';
 import { bloccoApprendimento } from '../src/domain/prove/b3.js';
@@ -138,7 +138,7 @@ describe('F4 nel protocollo (al posto di A3)', () => {
   });
 });
 
-describe('span senza interruzione (a1-0.5, a2-0.5)', () => {
+describe('span senza interruzione (a1-0.6, a2-0.6)', () => {
   it('con stop disattivato somministra tutte le lunghezze anche dopo due errori', () => {
     const errori = [{ lunghezza: 3, corretta: false }, { lunghezza: 3, corretta: false }];
     expect(prossimaProvaSpan(3, 8, errori, 3, false)).toEqual({ lunghezza: 4, indice: 0 });
@@ -149,6 +149,13 @@ describe('span senza interruzione (a1-0.5, a2-0.5)', () => {
   it('i dati vecchi senza il campo stop restano con interruzione', () => {
     expect(conStopSpan({})).toBe(true);
     expect(conStopSpan({ stop: 0 })).toBe(false);
+  });
+  it('massimo per parte: inverso a 8, le altre a 9; dati senza il campo usano il massimo comune', () => {
+    const cfg = { massimo: 9, massimo_inverso: 8 };
+    expect(massimoParteSpan(cfg, 'diretto')).toBe(9);
+    expect(massimoParteSpan(cfg, 'inverso')).toBe(8);
+    expect(massimoParteSpan(cfg, 'crescente')).toBe(9);
+    expect(massimoParteSpan({ massimo: 9 }, 'inverso')).toBe(9);
   });
 });
 

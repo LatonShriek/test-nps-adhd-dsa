@@ -1,5 +1,9 @@
 export const conStopSpan = (cfg) => Number(cfg.stop) !== 0;
 
+// Massimo per parte: l'inverso può avere un tetto proprio (massimo_inverso); senza il campo vale il massimo comune (dati precedenti).
+export const massimoParteSpan = (cfg, parte) =>
+  parte === `inverso` && cfg.massimo_inverso !== undefined ? Number(cfg.massimo_inverso) : Number(cfg.massimo);
+
 export function prossimaProvaSpan(e, t, n, r = 2, stop = true) {
   let i = (e) => n.filter((t) => t.lunghezza === e);
   for (let n = e; n <= t; n++) {
