@@ -46,9 +46,9 @@ export const compitoA2 = {
     {
       id: `massimo`,
       nome: `Lunghezza massima`,
-      valore: 8,
-      origine: [`L`, `C`, `U`],
-      nota: `compromesso sul tempo; vedi A1`,
+      valore: 9,
+      origine: [`D6`, `U`],
+      nota: `9 come in A1 e nel registro precedente; per il materiale spaziale non c’è una fonte letta sull’assenza di interruzione`,
     },
     {
       id: `stop`,
@@ -98,7 +98,7 @@ export const compitoA2 = {
     },
     {
       nome: `Regole`,
-      valore: `2 sequenze per lunghezza, tutte le lunghezze fino a 8 senza interruzione; partenza 2 (6–8) o 3 (dai 9)`,
+      valore: `2 sequenze per lunghezza, tutte le lunghezze fino a 9 senza interruzione; partenza 2 (6–8) o 3 (dai 9)`,
       origine: [`PDF`, `D6`, `U`],
     },
     {

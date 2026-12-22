@@ -64,9 +64,9 @@ export const compitoA1 = {
     {
       id: `massimo`,
       nome: `Lunghezza massima`,
-      valore: 8,
-      origine: [`L`, `C`, `U`],
-      nota: `8 come la lunghezza più alta del controllo all’indietro in Wells e colleghi, 2018; scelta di compromesso per non allungare troppo la prova (9 nel riferimento per il diretto)`,
+      valore: 9,
+      origine: [`L`, `U`],
+      nota: `9 come la lunghezza più alta del diretto in Wells e colleghi, 2018 (all’indietro il riferimento arriva a 8: per crescente e inverso gli ultimi trial sono molto difficili, da verificare nel pilota)`,
     },
     {
       id: `stop`,
@@ -112,7 +112,7 @@ export const compitoA1 = {
     },
     {
       nome: `Regole`,
-      valore: `2 sequenze per lunghezza, tutte le lunghezze fino a 8 senza interruzione; partenza 2 (6–8) o 3 (dai 9)`,
+      valore: `2 sequenze per lunghezza, tutte le lunghezze fino a 9 senza interruzione; partenza 2 (6–8) o 3 (dai 9)`,
       origine: [`U`, `D6`],
       nota: `stessa struttura di A2`,
     },
