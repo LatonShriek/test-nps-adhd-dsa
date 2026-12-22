@@ -1,5 +1,34 @@
 # Registro delle modifiche (tracciabilità per la tesi)
 
+## 20/12/2026 – B1 con ricompensa sociale (b1-0.6)
+**Richiesta dell’autore:** nessun premio reale; adottare il feedback sociale al posto dei gettoni.
+
+- B1 → `b1-0.6-provvisoria`: al posto del gettone compare un volto sorridente dopo la risposta che dà ricompensa (go sotto la soglia, no-go senza tocco); nella parte con ricompensa, negli altri casi compare un volto neutro; il contatore conta i volti. Suono 880 Hz, soglia, blocchi e punteggi invariati. Le condizioni restano chiamate `premio` e `neutro` nei dati, per non spezzare le versioni; nuovo extra `volti_sorridenti`.
+- Origine: Kohls e colleghi 2009 (Behav Brain Funct 5:20, doi:10.1186/1744-9081-5-20; L, letto con strumento che riassume): go/no-go in 16 ragazzi con ADHD e 16 controlli di 8–13 anni; volto sorridente dopo inibizione corretta, neutro dopo falso allarme; ricompensa sociale e monetaria migliorano entrambe l’inibizione e la sociale più nell’ADHD. Scelte di progetto (C): disegno proprio del volto, neutro anche sui go lenti e sui mancati, testi in italiano, suono e contatore mantenuti.
+- Non fatto: B2 (scelta con attesa) e B3 (apprendimento) restano con i gettoni, perché la fonte riguarda l’inibizione e non la scelta con ritardo né l’apprendimento. Non verificato: effetto di un volto in sessioni più lunghe, in 6–17 anni (la fonte è 8–13), affidabilità.
+- Test: aggiunto uno; superati. Non provato su iPad né con bambini.
+
+## 20/12/2026 – A1 e A2 senza interruzione (a1-span-0.5, a2-0.5)
+**Richiesta dell’autore:** allungare A1 e A2, con un compromesso per avere più dati senza un tempo infinito.
+
+- A1 → `a1-span-0.5-provvisoria`, A2 → `a2-0.5-provvisoria`: nuovo parametro `stop` (0): nessuna interruzione dopo due errori, si somministrano due sequenze per ogni lunghezza dalla partenza (2 a 6–8 anni, 3 dai 9; crescente e riordino da 3) fino al massimo di 9 (deciso dall’autore il 22/12/2026 dopo una prima versione con 8). Dati delle versioni 0.4 (senza campo `stop`) restano con interruzione.
+- Origine: Wells et al. 2018 (34 bambini con ADHD di 8–13 anni): ignorata la regola di interruzione e somministrate tutte le prove (cifre in avanti 2–9, indietro 2–8, due prove per lunghezza); conteggio di ogni cifra in posizione corretta; α = 0,85 in avanti e 0,73 indietro; la validità di costrutto migliora solo con prove lunghe e conteggio per posizione insieme (L, letto). Il massimo 9 è quello del diretto in Wells; all’indietro Wells arriva a 8, quindi nelle parti crescente e riordino gli ultimi trial possono essere molto difficili (da verificare nel pilota). Valori di partenza: scelta di progetto (C, U).
+- Non verificato: per A2 (materiale spaziale) non c’è una fonte letta sul numero di sequenze; effetto di frustrazione nei bambini di 6 anni con sequenze oltre la loro capacità; durata complessiva (stima: A1 circa 40 sequenze, da misurare).
+- Test: aggiunti due; 87 superati. Nessuna prova su iPad né con bambini.
+
+## 20/12/2026 – Cuori e fiori (nuovo compito CF); nessun premio reale
+**Richieste dell’autore:** costruire «cuori e fiori» con stimolo di 750 ms, blocchi più lunghi, ordine fisso dei blocchi; nessun premio ai bambini.
+
+- Nuovo compito CF → `cf-0.1-provvisoria`, sessione B, 6–17 anni. Tre blocchi in ordine fisso: congruente (cuore: stessa parte), incongruente (fiore: parte opposta), misto. 40 prove per blocco (misto: 20 cuori e 20 fiori; metà per lato). Figura 750 ms, prova totale 1250 ms (intervallo 500 ms). Due pulsanti, sinistra e destra.
+- Pratica: 6 prove con riscontro per congruente e incongruente, ripetute una volta se le corrette sono meno del 75%; nessuna pratica prima del misto.
+- Punteggi: per blocco quota corrette, tempo mediano delle corrette (escluse risposte sotto 200 ms), quota anticipate; costo di interferenza (incongruente − congruente) e costo del misto (misto − incongruente), su accuratezza e su tempo. Primario: quota corrette nell’incongruente.
+- Origine: Davidson et al. 2006, Neuropsychologia 44:2037-78, compito «Dots» (L, metodo letto con strumento che riassume le pagine, solo i primi 100.000 caratteri di 296.373): stimolo 750 ms da 7 anni, prova totale 1250 ms, intervallo 500 ms, 20 prove per blocco, ordine congruente-incongruente-misto, pratica con criterio 75–80%, misure percentuale corrette, tempo mediano, anticipate sotto 200 ms. Decisioni dell’autore (U): 750 ms a tutte le età, ordine fisso, sessione più lunga. Scelte di progetto (C): 40 prove per blocco (nel riferimento 20), due pulsanti a tocco, 6 prove di pratica (il numero per Dots non è indicato), definizione dei due costi, testi in italiano e disegni di cuore e fiore.
+- Non verificato: affidabilità dei punteggi con 40 prove; accuratezza a 6 anni con 750 ms (nel riferimento 2.500 ms sotto i 7 anni); durata complessiva; tocco e schermo dell’iPad.
+- Il compito si aggiunge alla sessione B: la batteria completa passa da 10 a 11 compiti (l’abstract ne prevede 10: da aggiornare). Il nucleo si somministra con «Solo alcuni compiti».
+- Premio: nessun premio reale; i gettoni di B1 e B2 esistono solo sullo schermo. Corretto il testo in «mancante» di B1 e B2; stimoli, tempi e punteggi invariati, nessuna nuova versione.
+- A1 e A2 invariati: la regola a due sequenze per lunghezza resta; i dati per posizione sono già salvati e si usano offline (accuratezza seriale).
+- Test: 85 superati, tra cui un’esecuzione completa con palco simulato (120 prove valide). Compilazione ok. Non provato su iPad né con bambini.
+
 ## 20/12/2026 – B1: esporta il criterio c
 **Richiesta dell’autore:** verificare che l’app salvi i dati per singola prova e, se manca qualcosa, aggiungerlo.
 

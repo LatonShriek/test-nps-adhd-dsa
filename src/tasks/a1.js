@@ -12,7 +12,7 @@ import { eseguiProva, messaggioEsaminatore } from './svolgimento.js';
 import { STIMOLI } from '../ui/stimoli.js';
 import { ProvaInterrotta } from '../ui/interruzioni.js';
 import { PRATICA_A1, SEQUENZE_A1 } from '../domain/prove/a1-sequenze.js';
-import { partenzaSpan, prossimaProvaSpan } from '../domain/span.js';
+import { conStopSpan, partenzaSpan, prossimaProvaSpan } from '../domain/span.js';
 import { differenza } from '../domain/statistica.js';
 
 // Le registrazioni 1.wav … 9.wav (o .mp3) vanno in src/assets/audio/cifre/ e vengono incluse nella build.
@@ -44,7 +44,7 @@ export const compitoA1 = {
   gruppo: `protocollo`,
   nome: `Span di cifre`,
   misura: `Mantenimento e manipolazione di materiale verbale`,
-  versione: `a1-span-0.4-provvisoria`,
+  versione: `a1-span-0.5-provvisoria`,
   eta: [6, 17],
   risposta: `tempo`,
   consegna: `Per l’esaminatore: tieni tu il tablet. La regola di ogni parte compare prima di iniziarla e va letta al bambino. Dopo ogni sequenza il bambino risponde a voce e tu digiti ciò che dice.`,
@@ -65,7 +65,15 @@ export const compitoA1 = {
       id: `massimo`,
       nome: `Lunghezza massima`,
       valore: 9,
-      origine: [`D6`, `U`],
+      origine: [`L`, `U`],
+      nota: `9 come la lunghezza più alta del diretto in Wells e colleghi, 2018 (all’indietro il riferimento arriva a 8: per crescente e inverso gli ultimi trial sono molto difficili, da verificare nel pilota)`,
+    },
+    {
+      id: `stop`,
+      nome: `Interruzione dopo errori (1 sì, 0 no)`,
+      valore: 0,
+      origine: [`L`, `U`],
+      nota: `tutte le lunghezze vengono somministrate, come in Wells e colleghi, 2018 (34 bambini ADHD di 8–13 anni: validità di costrutto migliore con tutte le prove e conteggio per posizione)`,
     },
   ],
   parametri: [
@@ -104,7 +112,7 @@ export const compitoA1 = {
     },
     {
       nome: `Regole`,
-      valore: `2 sequenze per lunghezza; stop con due errori alla stessa lunghezza; partenza 2 (6–8) o 3 (dai 9); massimo 9`,
+      valore: `2 sequenze per lunghezza, tutte le lunghezze fino a 9 senza interruzione; partenza 2 (6–8) o 3 (dai 9)`,
       origine: [`U`, `D6`],
       nota: `stessa struttura di A2`,
     },
@@ -241,7 +249,7 @@ export const compitoA1 = {
       }
       for (await messaggioEsaminatore(e, `Ora la prova`, `Da adesso non dire se la risposta è giusta.`, `Inizia`); ;) {
         let e = partenzaSpan(n === `crescente`, numero(r, `partenza`)),
-          i = prossimaProvaSpan(e.partenza, numero(r, `massimo`), esitiParteA1(t, n), e.minimo);
+          i = prossimaProvaSpan(e.partenza, numero(r, `massimo`), esitiParteA1(t, n), e.minimo, conStopSpan(r));
         if (!i) break;
         await s(n, !1, i.indice, SEQUENZE_A1[n][String(i.lunghezza)][i.indice]);
       }
