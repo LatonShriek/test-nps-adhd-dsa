@@ -1,5 +1,5 @@
 import { numero, proveValide } from '../origine.js';
-import { conStopSpan, corretteDaTre, partenzaSpan, prossimaProvaSpan, punteggiSpan } from '../span.js';
+import { conStopSpan, corretteDaTre, massimoParteSpan, partenzaSpan, prossimaProvaSpan, punteggiSpan } from '../span.js';
 import { quota } from '../statistica.js';
 
 export const dataUrlInBuffer = (e) => Uint8Array.from(atob(e.slice(e.indexOf(`,`) + 1)), (e) => e.charCodeAt(0)).buffer;
@@ -30,8 +30,7 @@ export const esitiParteA1 = (e, t) =>
     }));
 
 export function riepilogoA1(e) {
-  let t = numero(e.config, `partenza`),
-    n = numero(e.config, `massimo`);
+  let t = numero(e.config, `partenza`);
   return PARTI_A1.map((r) => {
     let i = esitiParteA1(e, r),
       a = 0,
@@ -49,7 +48,7 @@ export function riepilogoA1(e) {
       ...punteggiSpan(s.partenza, i, s.minimo),
       daTre: corretteDaTre(i),
       eseguite: i.length,
-      completa: i.length > 0 && !prossimaProvaSpan(s.partenza, n, i, s.minimo, conStopSpan(e.config)),
+      completa: i.length > 0 && !prossimaProvaSpan(s.partenza, massimoParteSpan(e.config, r), i, s.minimo, conStopSpan(e.config)),
       seriale: quota(a, o),
     };
   });

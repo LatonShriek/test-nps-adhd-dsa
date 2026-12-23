@@ -12,7 +12,7 @@ import { eseguiProva, messaggioEsaminatore } from './svolgimento.js';
 import { STIMOLI } from '../ui/stimoli.js';
 import { ProvaInterrotta } from '../ui/interruzioni.js';
 import { PRATICA_A1, SEQUENZE_A1 } from '../domain/prove/a1-sequenze.js';
-import { conStopSpan, partenzaSpan, prossimaProvaSpan } from '../domain/span.js';
+import { conStopSpan, massimoParteSpan, partenzaSpan, prossimaProvaSpan } from '../domain/span.js';
 import { differenza } from '../domain/statistica.js';
 
 // Le registrazioni 1.wav … 9.wav (o .mp3) vanno in src/assets/audio/cifre/ e vengono incluse nella build.
@@ -44,7 +44,7 @@ export const compitoA1 = {
   gruppo: `protocollo`,
   nome: `Span di cifre`,
   misura: `Mantenimento e manipolazione di materiale verbale`,
-  versione: `a1-span-0.5-provvisoria`,
+  versione: `a1-span-0.6-provvisoria`,
   eta: [6, 17],
   risposta: `tempo`,
   consegna: `Per l’esaminatore: tieni tu il tablet. La regola di ogni parte compare prima di iniziarla e va letta al bambino. Dopo ogni sequenza il bambino risponde a voce e tu digiti ciò che dice.`,
@@ -66,7 +66,14 @@ export const compitoA1 = {
       nome: `Lunghezza massima`,
       valore: 9,
       origine: [`L`, `U`],
-      nota: `9 come la lunghezza più alta del diretto in Wells e colleghi, 2018 (all’indietro il riferimento arriva a 8: per crescente e inverso gli ultimi trial sono molto difficili, da verificare nel pilota)`,
+      nota: `9 come la lunghezza più alta del diretto in Wells e colleghi, 2018; vale anche per il crescente (per cui Wells non ha dati: da verificare nel pilota)`,
+    },
+    {
+      id: `massimo_inverso`,
+      nome: `Lunghezza massima all’indietro`,
+      valore: 8,
+      origine: [`L`, `U`],
+      nota: `8 come la lunghezza più alta dell’inverso in Wells e colleghi, 2018`,
     },
     {
       id: `stop`,
@@ -249,7 +256,7 @@ export const compitoA1 = {
       }
       for (await messaggioEsaminatore(e, `Ora la prova`, `Da adesso non dire se la risposta è giusta.`, `Inizia`); ;) {
         let e = partenzaSpan(n === `crescente`, numero(r, `partenza`)),
-          i = prossimaProvaSpan(e.partenza, numero(r, `massimo`), esitiParteA1(t, n), e.minimo, conStopSpan(r));
+          i = prossimaProvaSpan(e.partenza, massimoParteSpan(r, n), esitiParteA1(t, n), e.minimo, conStopSpan(r));
         if (!i) break;
         await s(n, !1, i.indice, SEQUENZE_A1[n][String(i.lunghezza)][i.indice]);
       }
